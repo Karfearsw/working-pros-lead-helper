@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1c1e21;
+  background: #fff;
+}
+
+.wrap {
+  width: 300px;
+  padding: 14px 16px 16px 16px;
+}
+
+h1 {
+  font-size: 15px;
+  margin: 0 0 10px 0;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.brand-logo {
+  max-width: 190px;
+  height: auto;
+  border-radius: 6px;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.stat {
+  flex: 1;
+  background: #f0f2f5;
+  border-radius: 8px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.num {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lbl {
+  display: block;
+  font-size: 11px;
+  color: #606770;
+  margin-top: 2px;
+}
+
+.note {
+  font-size: 12px;
+  color: #606770;
+  margin: 0 0 10px 0;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 8px;
+  border: 1px solid #ccd0d5;
+  background: #f0f2f5;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e4e6eb;
+}
+
+button.danger {
+  color: #b00020;
+  border-color: #e0a3ad;
+}

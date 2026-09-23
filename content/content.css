@@ -1,0 +1,181 @@
+/* Working Pros — Lead Helper: injected styles.
+ * All classes are prefixed wp- to avoid collisions with Facebook's CSS. */
+
+.wp-badge-wrap {
+  padding: 6px 12px 0 12px;
+}
+
+.wp-badge {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #0b5fff;
+  background: #e8f0ff;
+  color: #0b5fff;
+  cursor: pointer;
+}
+
+.wp-badge:hover {
+  background: #d6e4ff;
+}
+
+.wp-badge-replied {
+  border-color: #2e7d32;
+  background: #e6f4ea;
+  color: #2e7d32;
+  cursor: default;
+}
+
+/* ---- Draft panel ---- */
+
+.wp-panel {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  width: 360px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  z-index: 2147483647;
+  background: #ffffff;
+  color: #1c1e21;
+  border: 1px solid #dddfe2;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  display: none;
+}
+
+.wp-panel.wp-open {
+  display: block;
+}
+
+.wp-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #dddfe2;
+}
+
+.wp-panel-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.wp-panel-close {
+  border: none;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: #606770;
+  padding: 2px 6px;
+}
+
+.wp-panel-nopitch {
+  margin: 10px 14px 0 14px;
+  padding: 8px 10px;
+  background: #fff8e1;
+  border: 1px solid #f0c36d;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #7a5c00;
+}
+
+.wp-panel-meta {
+  padding: 10px 14px 0 14px;
+  font-size: 12px;
+  color: #606770;
+}
+
+.wp-panel-snippet {
+  margin: 6px 14px 0 14px;
+  padding: 8px 10px;
+  background: #f0f2f5;
+  border-radius: 8px;
+  font-size: 13px;
+  font-style: italic;
+  color: #4b4f56;
+}
+
+.wp-panel-tones {
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px 0 14px;
+  font-size: 12px;
+  color: #4b4f56;
+}
+
+.wp-panel-tones label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.wp-panel-draft {
+  width: calc(100% - 28px);
+  margin: 8px 14px 0 14px;
+  padding: 8px 10px;
+  border: 1px solid #ccd0d5;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.wp-panel-hint {
+  padding: 6px 14px 0 14px;
+  font-size: 11px;
+  color: #90949c;
+}
+
+.wp-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px 14px 14px;
+}
+
+.wp-btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccd0d5;
+  background: #f0f2f5;
+  color: #1c1e21;
+  cursor: pointer;
+}
+
+.wp-btn:hover {
+  background: #e4e6eb;
+}
+
+.wp-btn-primary {
+  background: #0b5fff;
+  border-color: #0b5fff;
+  color: #ffffff;
+}
+
+.wp-btn-primary:hover {
+  background: #0047cc;
+}
+
+.wp-posted {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
+}
+
+.wp-posted:hover {
+  background: #1b5e20;
+}

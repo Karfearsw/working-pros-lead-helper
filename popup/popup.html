@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Working Pros Lead Helper — by Karfear Lab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand"><img src="../images/karfear-lab-logo.png" alt="Karfear Lab" class="brand-logo"></div>
+    <h1>Working Pros Lead Helper</h1>
+    <div class="stats">
+      <div class="stat"><span class="num" id="flaggedToday">0</span><span class="lbl">flagged today</span></div>
+      <div class="stat"><span class="num" id="postedTotal">0</span><span class="lbl">replies posted</span></div>
+      <div class="stat"><span class="num" id="logTotal">0</span><span class="lbl">log entries</span></div>
+    </div>
+    <p class="note" id="statusLine">Detection runs automatically on Facebook group pages.</p>
+    <div class="actions">
+      <button id="exportCsv">Export CSV</button>
+      <button id="exportJson">Export JSON</button>
+      <button id="openOptions">Options</button>
+      <button id="clearLog" class="danger">Clear log</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
