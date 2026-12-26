@@ -104,9 +104,9 @@ test('scoring wired to catalog: new-trade posts classify + carry exact service',
   assert.equal(mv.linkServiceName, 'Local Moving');
 });
 
-test('manifest 3.3.0 loads catalog before scoring; catalog web-accessible', () => {
+test('manifest 3.4.0 loads catalog before scoring; catalog web-accessible', () => {
   const m = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url)));
-  assert.equal(m.version, '3.3.0');
+  assert.equal(m.version, '3.4.0');
   const js = m.content_scripts[0].js;
   assert.ok(js.indexOf('lib/catalog.js') !== -1 && js.indexOf('lib/catalog.js') < js.indexOf('lib/scoring.js'));
   assert.ok(m.web_accessible_resources[0].resources.includes('data/services.json'));

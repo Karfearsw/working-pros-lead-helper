@@ -6,15 +6,15 @@ import fs from 'node:fs';
 const read = (rel) => fs.readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
 const exists = (rel) => fs.existsSync(new URL('../' + rel, import.meta.url));
 
-test('manifest 3.3.0 declares full icon set incl. 32px, files on disk', () => {
+test('manifest 3.4.0 declares full icon set incl. 32px, files on disk', () => {
   const m = JSON.parse(read('manifest.json'));
-  assert.equal(m.version, '3.3.0');
+  assert.equal(m.version, '3.4.0');
   for (const size of ['16', '32', '48', '128']) {
     assert.ok(m.icons[size], 'icons.' + size);
     assert.ok(exists(m.icons[size]), m.icons[size] + ' exists');
     assert.equal(m.action.default_icon[size], m.icons[size]);
   }
-  assert.match(m.action.default_title, /V3\.3/);
+  assert.match(m.action.default_title, /V3\.4/);
 });
 
 test('brand logo shipped locally and used in options header', () => {
@@ -62,6 +62,6 @@ test('panel + badge classes styled, incl. service picker and states', () => {
     assert.ok(css.includes('.' + cls), '.' + cls + ' styled');
   }
   const js = read('content/content.js');
-  assert.match(js, /Working Pros V3\.3/);
+  assert.match(js, /Working Pros V3\.4/);
   assert.match(js, /wp-badge-pro/);
 });
