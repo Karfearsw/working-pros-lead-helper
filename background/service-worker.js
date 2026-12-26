@@ -168,13 +168,23 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       if (msg.type === 'WP_SEEN') await seenPut(msg.record);
       else if (msg.type === 'WP_EGRESS') { await queueAdd({ record: msg.record, attempts: 0, queuedAt: Date.now() }); flushQueue(); }
       else if (msg.type === 'WP_MINT_SKIPPED') { console.warn('[WP3] mint skipped (no mint, logged):', msg.record); await seenPut({ wpId: msg.record.wpId + ':mint-skipped', firstSeenAt: msg.record.at, gateOutcome: 'mint_skipped_' + msg.record.reason, sourceCategory: 'mint' }); }
+      else if (msg.type === 'WP_CATALOG') await chrome.storage.local.set({ wp3_catalog: { loaded: !!msg.loaded, entries: msg.entries || 0, at: msg.at } });
       else if (msg.type === 'WP_WALL') await chrome.storage.local.set({ wp3_wall_at: msg.at, wp3_wall_source: msg.source || 'facebook' });
       else if (msg.type === 'WP_MINT_LINK') { sendResponse(await mintLink(msg.service, msg.budget, msg.mintMeta)); return; }
       else if (msg.type === 'WP_IMPORT_WEBHOOK') { sendResponse(await importWebhook(msg.webhookUrl, msg.channel)); return; }
       else if (msg.type === 'WP_STATS') {
         const seen = await tx('seen', 'readonly', (s) => s.getAll());
         const q = await queueAll();
-        sendResponse({ screened: seen.length, qualified: seen.filter((r) => r.gateOutcome === 'hot' || r.gateOutcome === 'standard').length, queued: q.length });
+        // Debug surface (v3.5): last screened post + skip-reason
+        // histogram, anonymized (no names, no text) so live diagnosis
+        // never needs guesswork.
+        const sorted = [...seen].sort((a, b) => String(b.firstSeenAt || '').localeCompare(String(a.firstSeenAt || '')));
+        const histogram = {};
+        for (const r of seen) histogram[r.gateOutcome || 'unknown'] = (histogram[r.gateOutcome || 'unknown'] || 0) + 1;
+        const topGates = Object.entries(histogram).sort((a, b) => b[1] - a[1]).slice(0, 6)
+          .map(([gate, count]) => ({ gate, count }));
+        const local = await chrome.storage.local.get('wp3_catalog');
+        sendResponse({ screened: seen.length, qualified: seen.filter((r) => r.gateOutcome === 'hot' || r.gateOutcome === 'standard').length, queued: q.length, last: sorted[0] || null, topGates, catalog: local.wp3_catalog || null });
         return;
       }
       sendResponse({ ok: true });

@@ -68,3 +68,8 @@ body {
 }
 .btn-primary:hover { background: var(--orange-dark); color: #fff; }
 .btn-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.debug { margin-top: 12px; padding: 9px 11px; border: 1px solid var(--border, #2e3448); border-radius: 9px; }
+.debug-title { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; opacity: .75; }
+.debug-body { font-size: 12px; line-height: 1.5; margin-top: 3px; word-break: break-word; }
+.debug-body:empty { display: none; }

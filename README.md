@@ -1,4 +1,4 @@
-# Working Pros Lead Helper V3.4
+# Working Pros Lead Helper V3.5
 
 MV3 Chrome extension + relay server. Spots homeowner service-request
 posts across **Facebook Groups, Craigslist, and Nextdoor** in **all of
@@ -78,7 +78,7 @@ boundary bug fixes.
 
 ## Install (developer mode)
 
-1. Unzip `working-pros-extension-v3.4.zip`.
+1. Unzip `working-pros-extension-v3.5.zip`.
 2. `chrome://extensions` → Developer mode → Load unpacked → select folder.
 3. Run the relay (see `relay/README.md`) with `INSTALL_TOKENS` set.
 4. Options: set Relay URL, generate the install token (add it to the

@@ -1,4 +1,4 @@
-/* Working Pros V3.2 content script — source switcher (Facebook /
+/* Working Pros V3.5 content script — source switcher (Facebook /
    Craigslist / Nextdoor), all-New-England routing, three radars.
    Incremental observer (added nodes only) + idle-slice queue. Human
    clicks Post/Join/Submit/Send — never auto-post/message/join/DM.
@@ -7,11 +7,20 @@
    Selectors are best-effort until verified against live markup. */
 'use strict';
 (function () {
-  const { scoring, catalog, config, drafts, url: urlLib, temperature, geo, sources, radars } = window.WP3;
+  const { scoring, catalog, config, drafts, url: urlLib, temperature, geo, sources, radars, extract } = window.WP3;
   let cfg = config.DEFAULT_CONFIG;
   let catalogIndex = null; // data/services.json, loaded in init()
   let paused = false, panelEl = null, active = null;
-  const seenEls = new WeakSet(), queue = [];
+  let catalogLoaded = false;
+  // el -> text hash last scored. Re-score when text changes (FB
+  // "See more" expansion, late message render) instead of the old
+  // one-shot WeakSet that froze the first (often truncated) read.
+  const seenEls = new WeakMap(), queue = [];
+  // Qualified posts whose badge must stay on screen. FB React
+  // re-renders wipe foreign DOM nodes inserted into articles; the
+  // re-assert loop re-injects any badge React removed (v3.5: badges
+  // were invisible live even when posts qualified).
+  const badgeRegistry = new Map();
   let scheduled = false;
   const source = sources.sourceForUrl(location.href);
   if (!source) return;
@@ -40,8 +49,23 @@
     return null;
   }
   function itemText(el) {
-    const node = el.querySelector('[data-ad-preview="message"], [data-testid="post_message"], .cl-search-result .title, .result-title, #postingbody') || el;
-    return collapse(node.textContent || '');
+    // Message node first (v3.5): whole-article text drags in comments,
+    // whose other-trade mentions fired multi_trade / reject_pattern
+    // gates on real leads. Fallback strips nested comment articles,
+    // composer, and buttons before reading text.
+    let messageText = '';
+    for (const sel of extract.MESSAGE_SELECTORS) {
+      const node = el.querySelector(sel);
+      if (node && collapse(node.textContent).length >= 15) { messageText = node.textContent; break; }
+    }
+    let articleText = '';
+    if (!messageText) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('[role="article"], [contenteditable="true"], form, [role="button"], .wp-badge-wrap')
+        .forEach((n) => n.remove());
+      articleText = clone.textContent || '';
+    }
+    return extract.pickMessageText({ messageText, articleText });
   }
   function hoursOld(el) {
     const time = el.querySelector('time[datetime]');
@@ -49,16 +73,17 @@
     const abbr = el.querySelector('abbr[data-utime]');
     const utime = abbr && abbr.getAttribute && abbr.getAttribute('data-utime');
     if (utime) return Math.max(0, (Date.now() / 1000 - Number(utime)) / 3600);
-    // FB timestamp labels: aria-label / title on the time link
-    // ("2 hrs", "5h", "Yesterday"), parsed by scoring.parseAgeHours.
-    for (const a of el.querySelectorAll('a[aria-label], abbr[title], span[aria-label]')) {
-      const label = a.getAttribute('aria-label') || a.getAttribute('title') || '';
-      const h = scoring.parseAgeHours(label);
-      if (Number.isFinite(h)) return h;
-    }
-    // Last resort: age-shaped token in the post chrome text.
-    const m = collapse(el.textContent).match(/\b(just now|yesterday|\d+\s*(?:m|min|mins|h|hr|hrs|d|days?))\b/i);
-    return m ? scoring.parseAgeHours(m[1]) : NaN;
+    // Timestamp-link-first age (v3.5): permalink links carry "2h" text
+    // + absolute aria-label; never scan every aria-label blind (that
+    // picked comment ages or NaN, dropping totals under threshold).
+    const candidates = [...el.querySelectorAll('a[href]')].map((a) => ({
+      href: a.getAttribute('href') || '',
+      text: collapse(a.textContent),
+      label: a.getAttribute('aria-label') || '',
+      title: a.getAttribute('title') || '',
+      isPermalink: !!urlLib.canonicalPermalink(a.getAttribute('href') || '', location.origin),
+    }));
+    return extract.extractAgeHours({ candidates, headerText: el.textContent || '' }, Date.now());
   }
   // Source yield priors (0-10): CL wanted posts convert best
   // historically, FB groups next, Nextdoor similar. Populated so fit
@@ -72,9 +97,13 @@
   function send(msg) { try { chrome.runtime.sendMessage(msg); } catch (e) {} }
 
   async function process(el) {
-    if (paused || seenEls.has(el) || !el.isConnected) return;
-    seenEls.add(el);
-    const text = itemText(el), permalink = itemPermalink(el), h = hoursOld(el);
+    if (paused || !el.isConnected) return;
+    const picked = itemText(el);
+    const text = picked.text;
+    const hash = text.length + ':' + text.slice(0, 120);
+    if (seenEls.get(el) === hash) return;
+    seenEls.set(el, hash);
+    const permalink = itemPermalink(el), h = hoursOld(el);
     const townHit = geo.detectTown(text);
     // Location precedence: in-text town > group context (the group we
     // are standing in) > CL host state > operator home town/state.
@@ -98,7 +127,10 @@
     }
     const scored = scoring.scoreCandidate({
       text, hoursOld: h, hasPermalink: !!permalink,
-      verifiedExists: !!permalink, stillOpen: !!permalink,
+      // Badge spotting does not require a permalink (egress does);
+      // the post is verified by being in the DOM in front of us.
+      requirePermalink: false,
+      verifiedExists: true, stillOpen: !!permalink,
       town, state, locationConfidence, locationSource,
       sourceYield: SOURCE_YIELD[source.id] || 5,
       catalog: catalogIndex, // all 106 canonical services searchable
@@ -106,11 +138,12 @@
     const wpId = await fingerprint(text, scored.trade || 'unknown');
     const radar = radars.classifyRadar({ text, tier: scored.tier, hasDraft: scored.tier !== 'skip' });
     // Timestamped seen-log for EVERY evaluated post (denominator fix).
-    send({ type: 'WP_SEEN', record: { wpId, firstSeenAt: new Date().toISOString(), sourceCategory: source.category, gateOutcome: scored.gates[0] || scored.tier, fit: scored.fit, timing: scored.timing, total: scored.total, scoreVersion: scored.scoreVersion } });
+    send({ type: 'WP_SEEN', record: { wpId, firstSeenAt: new Date().toISOString(), sourceCategory: source.category, gateOutcome: scored.gates[0] || scored.tier, tier: scored.tier, gates: scored.gates, trade: scored.trade, fit: scored.fit, timing: scored.timing, total: scored.total, scoreVersion: scored.scoreVersion, textLen: text.length, extractionSource: picked.source, hasPermalink: !!permalink, ageHours: Number.isFinite(h) ? Math.round(h * 10) / 10 : null, catalogLoaded } });
     // Pro-radar badge only for an actual trade ad — a website-building
     // offer is not a home-service pro (v3.4 false-positive discipline).
     if (scored.tier === 'skip' && !(radar === 'pro' && scored.trade)) return;
     const post = { el, text, permalink, wpId, scored, group: groupVanity(), hoursOld: h, town, state, radar };
+    badgeRegistry.set(el, post);
     injectBadge(el, post);
   }
   function drain(deadline) {
@@ -132,7 +165,8 @@
     if (queue.length) schedule();
   }
   function injectBadge(el, post) {
-    if (el.querySelector(':scope > .wp-badge-wrap')) return;
+    const existing = el.querySelector(':scope > .wp-badge-wrap');
+    if (existing) existing.remove();
     const wrap = document.createElement('div'); wrap.className = 'wp-badge-wrap';
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'wp-badge ' + (post.radar === 'pro' ? 'wp-badge-pro' : 'wp-badge-' + post.scored.tier);
@@ -143,10 +177,21 @@
     b.addEventListener('click', (e) => { e.stopPropagation(); openPanel(post); });
     wrap.appendChild(b); el.insertBefore(wrap, el.firstChild);
   }
+  let reassertTimer = null;
+  function reassertBadges() {
+    for (const [el, post] of badgeRegistry) {
+      if (!el.isConnected) { badgeRegistry.delete(el); continue; }
+      if (!el.querySelector(':scope > .wp-badge-wrap')) injectBadge(el, post);
+    }
+  }
+  function scheduleReassert() {
+    if (reassertTimer) return;
+    reassertTimer = setTimeout(() => { reassertTimer = null; reassertBadges(); }, 800);
+  }
   function ensurePanel() {
     if (panelEl) return panelEl;
     panelEl = document.createElement('div'); panelEl.className = 'wp-panel';
-    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#f39c12" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#f39c12" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 11.6 L10.5 8.6 L13.8 11.6 V14.2 H11.6 V12.2 H9.4 V14.2 H7.2 Z" fill="#f39c12"/></svg>Working Pros V3.4 — draft reply</span><button class="wp-panel-close">×</button></div>'
+    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#f39c12" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#f39c12" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 11.6 L10.5 8.6 L13.8 11.6 V14.2 H11.6 V12.2 H9.4 V14.2 H7.2 Z" fill="#f39c12"/></svg>Working Pros V3.5 — draft reply</span><button class="wp-panel-close">×</button></div>'
       + '<div class="wp-panel-meta"></div><div class="wp-panel-snippet"></div>'
       + '<label class="wp-panel-service-label">Service for link <select class="wp-panel-service"></select></label><div class="wp-panel-mint-note"></div>'
       + '<textarea class="wp-panel-draft" rows="6"></textarea><div class="wp-panel-claims"></div>'
@@ -177,7 +222,8 @@
       + post.scored.tier + ' ' + post.scored.total + ' (fit ' + post.scored.fit + '/timing ' + post.scored.timing + ') · '
       + post.scored.trade + (post.town ? ' · ' + post.town + (post.state ? ', ' + post.state : '') : '')
       + (noPitch ? ' · NO-PITCH GROUP' : '');
-    p.querySelector('.wp-panel-snippet').textContent = '“' + post.text.slice(0, 320) + '”';
+    p.querySelector('.wp-panel-snippet').textContent = '“' + post.text.slice(0, 320) + '”'
+      + (post.permalink ? '' : '  [No permalink captured — badge only, this lead will not log to Discord.]');
     p.querySelector('.wp-panel-draft').value = post.radar === 'pro'
       ? '' : drafts.buildDraft({ trade: post.scored.trade, noPitch });
     // Service picker: top catalog matches; top match preselected only at
@@ -248,32 +294,53 @@
   }
   function logAction(action) {
     if (!active) return;
+    if (!active.permalink) { // bare group URL is never logged as a lead
+      panelEl.classList.remove('wp-open'); active = null; return;
+    }
     // Structured-only egress. No snippet, no permalink, no name.
     send({ type: 'WP_EGRESS', record: { wpId: active.wpId, tier: active.scored.tier, fit: active.scored.fit, timing: active.scored.timing, total: active.scored.total, trade: active.scored.trade, subneed: active.scored.linkServiceName || undefined, town: active.town || undefined, state: active.state || undefined, sourceCategory: source.category, ageBucket: temperature.ageBucket(active.hoursOld), temperature: temperature.temperatureForAgeDays(active.hoursOld / 24), reasons: active.scored.reasons, scoreVersion: active.scored.scoreVersion, consentState: 'none', action } });
     panelEl.classList.remove('wp-open'); active = null;
+  }
+  function checkWall() {
+    const wall = authWallPresent();
+    if (wall && !paused) {
+      paused = true;
+      send({ type: 'WP_WALL', at: new Date().toISOString(), source: source.id });
+    } else if (!wall && paused) {
+      paused = false; // wall gone (signed in / navigated): resume + rescan
+      scanAll();
+    }
+    return paused;
+  }
+  function scanAll() {
+    document.querySelectorAll(source.itemSelectors.join(',')).forEach((el) => queue.push(el));
+    schedule();
   }
   async function init() {
     try {
       const local = await chrome.storage.local.get('wp3_config');
       cfg = config.mergeConfig(null, local.wp3_config || null);
     } catch (e) {}
-    try {
-      const res = await fetch(chrome.runtime.getURL('data/services.json'));
-      if (res.ok) catalogIndex = catalog.buildIndex(await res.json());
-    } catch (e) { /* catalog unavailable: legacy trade keywords only, mint stays picker-gated */ }
+    for (let attempt = 0; attempt < 2 && !catalogLoaded; attempt++) {
+      try {
+        const res = await fetch(chrome.runtime.getURL('data/services.json'));
+        if (res.ok) { catalogIndex = catalog.buildIndex(await res.json()); catalogLoaded = true; }
+      } catch (e) { /* retry once; legacy trade keywords still classify */ }
+    }
+    send({ type: 'WP_CATALOG', loaded: catalogLoaded, entries: catalogIndex ? catalogIndex.entries.length : 0, at: new Date().toISOString() });
     if (!cfg.detectionEnabled) return;
     if (cfg.sourceMode !== 'all' && cfg.sourceMode !== source.id) return; // source switcher
-    if (authWallPresent()) { paused = true; send({ type: 'WP_WALL', at: new Date().toISOString(), source: source.id }); return; }
-    document.querySelectorAll(source.itemSelectors.join(',')).forEach((el) => queue.push(el)); schedule();
+    if (!checkWall()) scanAll();
     const feed = document.querySelector('[role="feed"]') || document.body;
     new MutationObserver((muts) => {
-      if (authWallPresent()) { paused = true; send({ type: 'WP_WALL', at: new Date().toISOString(), source: source.id }); return; }
+      if (checkWall()) return;
       for (const m of muts) m.addedNodes.forEach(enqueueFrom);
+      scheduleReassert(); // React may have wiped injected badges
     }).observe(feed, { childList: true, subtree: true });
-    setInterval(() => { // SPA navigation reset only, no polling scan
-      if (!paused) document.querySelectorAll(source.itemSelectors.join(',')).forEach((el) => { if (!seenEls.has(el)) queue.push(el); });
-      schedule();
-    }, 30000);
+    setInterval(() => { // SPA navigation reset + badge re-assert
+      if (!checkWall()) scanAll();
+      reassertBadges();
+    }, 15000);
   }
   init();
 })();

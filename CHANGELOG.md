@@ -1,5 +1,35 @@
 # Changelog
 
+## 3.5.0 — 2026-12-26
+Live-diagnosis fix. v3.4 fixtures passed but live in Benji's Chrome
+after reload: zero badges across eastbayri / somerville.ma.community
+/ WalthamResidents (~80 posts), same near-misses not badging.
+Simulated live extraction found the gaps (catalog load was NOT the
+cause — web_accessible_resources already declared data/services.json,
+and legacy keywords badge with catalog null):
+- Message-node extraction first (data-ad-preview /
+  data-ad-comet-preview / post_message); fallback strips nested
+  comment articles, composer, buttons. Whole-article text dragged in
+  comments whose other-trade mentions fired multi_trade (and pro
+  comments could fire reject_pattern) on real leads.
+- Permalink demoted from badge gate to egress gate: spotting a lead
+  in-feed no longer requires a permalink the article may not expose;
+  a bare group URL is still never logged to Discord. multi_permalinks
+  URLs canonicalize to /posts/<id>/.
+- Timestamp-link-first age extraction; absolute FB aria-labels
+  ("December 26, 2026 at 5:00 AM") parse; comment ages never picked.
+  NaN age was dropping totals under the standard threshold.
+- Badge re-assert registry: FB React re-renders wipe foreign nodes
+  inserted into articles; qualified badges now re-inject if removed.
+  Seen set is text-hash based, so "See more" expansion re-scores.
+- Auth-wall pause resets when the wall is gone (was permanent).
+- Debug surface: popup shows last screened post (tier/score/trade/
+  gate/age/permalink/text source), outcome histogram, and catalog
+  load status — anonymized, no names or text.
+- Tests: new v3.5 live-extraction suite. 69/69 pass. Guardrails
+  unchanged: no auto-post/join/message, scrubber/PII, mint exact-name
+  + 0.6 floor, one-reply, auth-wall pause.
+
 ## 3.4.0 — 2026-12-26
 Benji approved: "Tune the scorer — badge real service posts." Live
 evidence from his Chrome (v3.2.0): Screened 203 / Qualified 0, ~90

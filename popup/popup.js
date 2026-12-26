@@ -4,6 +4,21 @@ chrome.runtime.sendMessage({ type: 'WP_STATS' }, (r) => {
     document.getElementById('stat-screened').textContent = r.screened;
     document.getElementById('stat-qualified').textContent = r.qualified;
     document.getElementById('stat-queued').textContent = r.queued;
+    const last = r.last;
+    document.getElementById('debug-last').textContent = last
+      ? (last.tier || last.gateOutcome || '?') + ' ' + (last.total ?? '?') +
+        ' · ' + (last.trade || 'no trade') +
+        ' · gate ' + ((last.gates && last.gates.join(',')) || last.gateOutcome || 'none') +
+        ' · age ' + (last.ageHours == null ? '?' : last.ageHours + 'h') +
+        ' · permalink ' + (last.hasPermalink ? 'yes' : 'no') +
+        ' · text ' + (last.textLen ?? '?') + 'ch via ' + (last.extractionSource || '?')
+      : 'nothing screened yet — open a group page';
+    document.getElementById('debug-gates').textContent = (r.topGates && r.topGates.length)
+      ? 'Outcomes: ' + r.topGates.map((g) => g.gate + ' ×' + g.count).join(' · ')
+      : '';
+    document.getElementById('debug-catalog').textContent = r.catalog
+      ? 'Catalog: ' + (r.catalog.loaded ? 'loaded (' + r.catalog.entries + ' services)' : 'FAILED TO LOAD — legacy keywords only')
+      : 'Catalog: no report yet';
   } else {
     const note = document.getElementById('stats-note');
     note.hidden = false;
