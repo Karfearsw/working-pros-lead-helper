@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.1 — 2026-12-26
+Hotfix: Chrome rejected the 3.6.0 manifest ("Too many shortcuts
+specified for 'commands': The maximum is 4"). Only 4 commands carry
+suggested_key now (Alt+L/N/G/S); add-group and copy-draft remain
+bindable at chrome://extensions/shortcuts, in-page Alt+D/Alt+C
+unchanged. Manifest validation test added.
+
 ## 3.6.0 — 2026-12-26
 Group discovery directory + hotkeys (Benji: each bot/user finds
 groups, all merge into one big directory ranked by leads; hotkeys so

@@ -65,7 +65,7 @@
     "alarms",
     "activeTab"
   ],
-  "version": "3.6.0",
+  "version": "3.6.1",
   "web_accessible_resources": [
     {
       "matches": [
@@ -106,16 +106,10 @@
       "description": "Scan current page now"
     },
     "add-group": {
-      "suggested_key": {
-        "default": "Alt+D"
-      },
-      "description": "Add current group to directory"
+      "description": "Add current group to directory (bind a key at chrome://extensions/shortcuts; in-page Alt+D/Alt+C also works)"
     },
     "copy-draft": {
-      "suggested_key": {
-        "default": "Alt+C"
-      },
-      "description": "Copy draft for focused lead"
+      "description": "Copy draft for focused lead (bind a key at chrome://extensions/shortcuts; in-page Alt+C also works)"
     }
   }
 }

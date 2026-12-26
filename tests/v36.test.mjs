@@ -83,12 +83,12 @@ test('hotkeys: typing fields ignored, Alt map complete', () => {
   assert.equal(hotkeys.actionForEvent({ altKey: true, ctrlKey: true, key: 'n', target: { tagName: 'BODY' } }), null);
 });
 
-test('manifest 3.6.0: commands registered, registry+hotkeys load, seed web-accessible', () => {
+test('manifest 3.6.1: commands registered, registry+hotkeys load, seed web-accessible', () => {
   const m = JSON.parse(read('manifest.json'));
-  assert.equal(m.version, '3.6.0');
+  assert.equal(m.version, '3.6.1');
   for (const [name, spec] of Object.entries(hotkeys.COMMANDS)) {
     assert.ok(m.commands[name], name);
-    assert.equal(m.commands[name].suggested_key.default, spec.suggested);
+    if (m.commands[name].suggested_key) assert.equal(m.commands[name].suggested_key.default, spec.suggested);
   }
   const js = m.content_scripts[0].js;
   assert.ok(js.indexOf('lib/registry.js') < js.indexOf('content/content.js'));
@@ -109,4 +109,14 @@ test('wiring: heartbeat, capture, directory UI, sync endpoint, no auto-join', ()
   assert.ok(read('relay/server.mjs').includes("'/relay/registry'"));
   // Join button only opens the group page; nothing clicks Join.
   assert.ok(!/joinGroup|clickJoin|autoJoin\s*=\s*true/.test(content + popup));
+});
+
+test('manifest valid for Chrome: at most 4 commands carry suggested_key', () => {
+  const m = JSON.parse(read('manifest.json'));
+  const suggested = Object.entries(m.commands).filter(([, v]) => v.suggested_key);
+  assert.ok(suggested.length <= 4, 'Chrome rejects manifest: too many shortcuts (' + suggested.length + ' > 4)');
+  assert.deepEqual(suggested.map(([k]) => k).sort(), ['next-lead', 'open-directory', 'scan-now', 'toggle-panel']);
+  // add-group/copy-draft stay bindable commands; in-page Alt+D/Alt+C cover them.
+  assert.ok(m.commands['add-group'] && !m.commands['add-group'].suggested_key);
+  assert.ok(m.commands['copy-draft'] && !m.commands['copy-draft'].suggested_key);
 });
