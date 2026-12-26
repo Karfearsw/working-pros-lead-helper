@@ -1,1 +1,71 @@
-{"action":{"default_popup":"popup/popup.html","default_title":"Working Pros Lead Helper V3.1"},"background":{"service_worker":"background/service-worker.js"},"content_scripts":[{"css":["content/content.css"],"js":["lib/scrubber.js","lib/url.js","lib/temperature.js","lib/scoring.js","lib/config.js","lib/drafts.js","lib/discovery.js","lib/geo.js","lib/sources.js","lib/radars.js","content/content.js"],"matches":["*://*.facebook.com/groups/*","*://*.craigslist.org/*","*://*.nextdoor.com/*"],"run_at":"document_idle"}],"description":"Spots homeowner service-request posts across Facebook, Craigslist, and Nextdoor in all of New England, scores fit/timing, drafts a claim-checked reply with a minted per-person link for a human to post. Never auto-posts, auto-joins, or auto-messages. Structured-only egress, fail-closed scrubber, no secrets in the bundle.","host_permissions":["*://*.facebook.com/groups/*","*://*.craigslist.org/*","*://*.nextdoor.com/*"],"icons":{"128":"icons/icon128.png","16":"icons/icon16.png","48":"icons/icon48.png"},"manifest_version":3,"name":"Working Pros Lead Helper V3 — by Karfear Lab","optional_host_permissions":["https://*/*"],"options_page":"options/options.html","permissions":["storage","alarms"],"version":"3.1.0","web_accessible_resources":[{"matches":["*://*.facebook.com/*","*://*.craigslist.org/*","*://*.nextdoor.com/*"],"resources":["data/services.json","config/defaults.json"]}]}
+{
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Working Pros Lead Helper V3.2"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "content/content.css"
+      ],
+      "js": [
+        "lib/scrubber.js",
+        "lib/url.js",
+        "lib/temperature.js",
+        "lib/catalog.js",
+        "lib/scoring.js",
+        "lib/config.js",
+        "lib/drafts.js",
+        "lib/discovery.js",
+        "lib/geo.js",
+        "lib/sources.js",
+        "lib/radars.js",
+        "content/content.js"
+      ],
+      "matches": [
+        "*://*.facebook.com/groups/*",
+        "*://*.craigslist.org/*",
+        "*://*.nextdoor.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Spots homeowner service-request posts across Facebook, Craigslist, and Nextdoor in all of New England, scores fit/timing, drafts a claim-checked reply with a minted per-person link for a human to post. Never auto-posts, auto-joins, or auto-messages. Structured-only egress, fail-closed scrubber, no secrets in the bundle.",
+  "host_permissions": [
+    "*://*.facebook.com/groups/*",
+    "*://*.craigslist.org/*",
+    "*://*.nextdoor.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "Working Pros Lead Helper V3 \u2014 by Karfear Lab",
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "options_page": "options/options.html",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "version": "3.2.0",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.craigslist.org/*",
+        "*://*.nextdoor.com/*"
+      ],
+      "resources": [
+        "data/services.json",
+        "config/defaults.json"
+      ]
+    }
+  ]
+}

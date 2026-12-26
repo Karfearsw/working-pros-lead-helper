@@ -1,4 +1,4 @@
-# Working Pros Lead Helper V3.1
+# Working Pros Lead Helper V3.2
 
 MV3 Chrome extension + relay server. Spots homeowner service-request
 posts across **Facebook Groups, Craigslist, and Nextdoor** in **all of
@@ -27,6 +27,24 @@ thread. No-pitch groups get helpful-only drafts.
   re-check). Raw text, permalink, and names stay local. Map-only found
   leads; personal info only after WorkinPros post + consent.
 
+## What's new in 3.2.0
+
+**All 106 canonical WorkinPros services carried by exact name**
+(Benji, Dec 26: "add all of the missing services"). Catalog
+`data/services.json` (services-v2): 205 entries — 106 canonical exact
+(mintType `exact`) + 99 candidate specifics mapped near-duplicate /
+broad-category (Gabriel approved, "Yes to both") + 2 unmapped
+(mintAllowed false). Every service carries homeowner post-language
+keywords; `lib/catalog.js` matches posts to services, scoring consumes
+the match, and minting resolves only to an exact canonical name —
+confidence floor 0.6, below floor the human picks in the panel
+(override logged), unmapped = no mint, logged, never guessed. The
+service worker re-validates the exact name against the catalog before
+calling the relay. Taxonomy: original 15 canonical trades + 5 added
+buckets (Moving & Storage; Construction & Remodeling; Design,
+Inspection & Professional; Restoration & Environmental; Home Systems
+& Security) for canonical services that do not honestly fit the 15.
+
 ## What's new in 3.1.0
 
 1. **Relay + per-install token** (`relay/server.mjs`, Node stdlib, env
@@ -53,14 +71,14 @@ thread. No-pitch groups get helpful-only drafts.
    digests feeding the same pipeline (`docs/intake-contracts.md`,
    relay endpoints `/intake/craigslist-email`, `/intake/nextdoor-digest`).
 
-Kept intact from 3.0: 120 services / 15 canonical trades, fit/timing
-scorer, fail-closed scrubber, PII map-only rules, auth-wall pause
+Kept intact from 3.0: fit/timing fit/timing
+scorer (catalog-wired in 3.2), fail-closed scrubber, PII map-only rules, auth-wall pause
 (never click through checkpoints), bare-group-URL and temperature
 boundary bug fixes.
 
 ## Install (developer mode)
 
-1. Unzip `working-pros-extension-v3.1.zip`.
+1. Unzip `working-pros-extension-v3.2.zip`.
 2. `chrome://extensions` → Developer mode → Load unpacked → select folder.
 3. Run the relay (see `relay/README.md`) with `INSTALL_TOKENS` set.
 4. Options: set Relay URL, generate the install token (add it to the
@@ -89,7 +107,7 @@ never set URLs, tokens, or the outreach kill-switch.
   persisted egress queue with batching + backoff (429 `retry_after`
   honored), relay delivery with install-token auth, link-mint and
   webhook-import message handlers.
-- `data/services.json` 120 services under the 15 canonical trades.
+- `data/services.json` 205 entries: all 106 canonical services by exact name + 99 mapped candidates, homeowner-language keywords, 15 original trades + 5 added buckets. `lib/catalog.js` matcher + mint resolver.
 - `relay/server.mjs` relay: `/relay/leads`, `/link-mint`,
   `/relay/config/webhook`, `/intake/*`, `/config`, `/health`.
   Secrets via env only. `backend/` is the legacy bridge, superseded.
@@ -98,7 +116,7 @@ never set URLs, tokens, or the outreach kill-switch.
 
 ## Tests
 
-`node --test tests/v3.test.mjs tests/v31.test.mjs` — scoring tiers/boundaries, gates, per-claim
+`node --test tests/v3.test.mjs tests/v31.test.mjs tests/v32.test.mjs` — scoring tiers/boundaries, gates, per-claim
 checks, scrubber canaries, URL/temperature bug fixes, config rules,
 catalog, geo/routing all-six-states, source permalinks, relay payload
 + server behavior (auth fail-closed, routing, mint proxy, webhook

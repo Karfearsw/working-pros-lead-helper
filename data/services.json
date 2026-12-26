@@ -1,6 +1,30 @@
 {
-  "version": 1,
+  "version": 2,
+  "catalogVersion": "services-v2-2026-12-26",
+  "note": "All 106 canonical WorkinPros services carried by exact name (mintType exact) + 99 generated candidate specifics mapped per service-mapping (near-duplicate-approved / broad-category, Gabriel approved Dec 26) + 2 unmapped candidates (mintAllowed false). Keywords are homeowner post-language for Lead Radar/watcher search. Taxonomy: original 15 canonical trades + 5 added buckets (Moving & Storage; Construction & Remodeling; Design, Inspection & Professional; Restoration & Environmental; Home Systems & Security) for canonical services that do not honestly fit the original 15.",
   "canonicalTrades": [
+    "Plumbing",
+    "Electrical",
+    "HVAC",
+    "Roofing & Exteriors",
+    "Painting & Drywall",
+    "Flooring & Tile",
+    "Kitchen & Bath",
+    "Handyman",
+    "Landscaping & Yard",
+    "Snow & Ice",
+    "Cleaning",
+    "Pest & Wildlife",
+    "Insulation & Energy",
+    "Pool & Spa",
+    "Hauling & Dumpsters",
+    "Moving & Storage",
+    "Construction & Remodeling",
+    "Design, Inspection & Professional",
+    "Restoration & Environmental",
+    "Home Systems & Security"
+  ],
+  "originalCanonicalTrades15": [
     "Plumbing",
     "Electrical",
     "HVAC",
@@ -17,607 +41,2776 @@
     "Pool & Spa",
     "Hauling & Dumpsters"
   ],
-  "count": 120,
+  "addedTradeBuckets": [
+    "Moving & Storage",
+    "Construction & Remodeling",
+    "Design, Inspection & Professional",
+    "Restoration & Environmental",
+    "Home Systems & Security"
+  ],
+  "count": 205,
+  "canonicalCount": 106,
   "services": [
     {
       "service": "Drain cleaning",
       "trade": "Plumbing",
-      "linkServiceName": "Drain cleaning"
+      "canonical": true,
+      "linkServiceName": "Drain cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "drain cleaning"
+      ]
     },
     {
       "service": "Leak repair",
       "trade": "Plumbing",
-      "linkServiceName": "Leak repair"
+      "canonical": false,
+      "linkServiceName": "Plumbing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "leak repair",
+        "burst pipe",
+        "pipe leaking",
+        "leak under sink"
+      ]
     },
     {
       "service": "Water heater install",
       "trade": "Plumbing",
-      "linkServiceName": "Water heater install"
+      "canonical": false,
+      "linkServiceName": "Water heater installation & repair",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "water heater install",
+        "water heater installation"
+      ]
     },
     {
       "service": "Water heater repair",
       "trade": "Plumbing",
-      "linkServiceName": "Water heater repair"
+      "canonical": false,
+      "linkServiceName": "Water heater installation & repair",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "water heater repair"
+      ]
     },
     {
       "service": "Toilet repair",
       "trade": "Plumbing",
-      "linkServiceName": "Toilet repair"
+      "canonical": false,
+      "linkServiceName": "Plumbing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "toilet repair",
+        "toilet running",
+        "toilet clogged",
+        "running toilet"
+      ]
     },
     {
       "service": "Faucet install",
       "trade": "Plumbing",
-      "linkServiceName": "Faucet install"
+      "canonical": false,
+      "linkServiceName": "Plumbing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "faucet install",
+        "faucet installation",
+        "replace faucet",
+        "new faucet"
+      ]
     },
     {
       "service": "Sewer line repair",
       "trade": "Plumbing",
-      "linkServiceName": "Sewer line repair"
+      "canonical": false,
+      "linkServiceName": "Plumbing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "sewer line repair",
+        "sewer backup",
+        "main line clog"
+      ]
     },
     {
       "service": "Sump pump install",
       "trade": "Plumbing",
-      "linkServiceName": "Sump pump install"
+      "canonical": false,
+      "linkServiceName": "Sump pump",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "sump pump install",
+        "sump pump installation",
+        "install sump pump"
+      ]
     },
     {
       "service": "Outlet install",
       "trade": "Electrical",
-      "linkServiceName": "Outlet install"
+      "canonical": false,
+      "linkServiceName": "Electrical",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "outlet install",
+        "outlet installation"
+      ]
     },
     {
       "service": "Panel upgrade",
       "trade": "Electrical",
-      "linkServiceName": "Panel upgrade"
+      "canonical": false,
+      "linkServiceName": "Electrical",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "panel upgrade",
+        "upgrade panel",
+        "200 amp service",
+        "electrical panel"
+      ]
     },
     {
       "service": "Ceiling fan install",
       "trade": "Electrical",
-      "linkServiceName": "Ceiling fan install"
+      "canonical": false,
+      "linkServiceName": "Electrical",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "ceiling fan install",
+        "ceiling fan installation",
+        "install ceiling fan"
+      ]
     },
     {
       "service": "Lighting install",
       "trade": "Electrical",
-      "linkServiceName": "Lighting install"
+      "canonical": false,
+      "linkServiceName": "Lighting installation",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "lighting install",
+        "lighting installation"
+      ]
     },
     {
       "service": "Generator install",
       "trade": "Electrical",
-      "linkServiceName": "Generator install"
+      "canonical": false,
+      "linkServiceName": "Generator installation",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "generator install",
+        "generator installation"
+      ]
     },
     {
       "service": "Breaker repair",
       "trade": "Electrical",
-      "linkServiceName": "Breaker repair"
+      "canonical": false,
+      "linkServiceName": "Electrical",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "breaker repair",
+        "breaker keeps tripping"
+      ]
     },
     {
       "service": "EV charger install",
       "trade": "Electrical",
-      "linkServiceName": "EV charger install"
+      "canonical": false,
+      "linkServiceName": "EV charger installation",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "ev charger install",
+        "ev charger installation"
+      ]
     },
     {
       "service": "Whole-home rewiring",
       "trade": "Electrical",
-      "linkServiceName": "Whole-home rewiring"
+      "canonical": false,
+      "linkServiceName": "Electrical",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "whole-home rewiring",
+        "rewire house",
+        "knob and tube"
+      ]
     },
     {
       "service": "Furnace repair",
       "trade": "HVAC",
-      "linkServiceName": "Furnace repair"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "furnace repair",
+        "furnace not working",
+        "no heat furnace"
+      ]
     },
     {
       "service": "Furnace install",
       "trade": "HVAC",
-      "linkServiceName": "Furnace install"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "furnace install",
+        "furnace installation"
+      ]
     },
     {
       "service": "AC repair",
       "trade": "HVAC",
-      "linkServiceName": "AC repair"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "ac repair",
+        "ac not cooling",
+        "central air broken"
+      ]
     },
     {
       "service": "AC install",
       "trade": "HVAC",
-      "linkServiceName": "AC install"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "ac install",
+        "ac installation"
+      ]
     },
     {
       "service": "Heat pump install",
       "trade": "HVAC",
-      "linkServiceName": "Heat pump install"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "heat pump install",
+        "heat pump installation",
+        "heat pump"
+      ]
     },
     {
       "service": "Duct cleaning",
       "trade": "HVAC",
-      "linkServiceName": "Duct cleaning"
+      "canonical": true,
+      "linkServiceName": "Duct cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "duct cleaning"
+      ]
     },
     {
       "service": "Boiler repair",
       "trade": "HVAC",
-      "linkServiceName": "Boiler repair"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "boiler repair",
+        "boiler not working"
+      ]
     },
     {
       "service": "Mini split install",
       "trade": "HVAC",
-      "linkServiceName": "Mini split install"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "mini split install",
+        "mini split installation",
+        "mini split",
+        "ductless"
+      ]
     },
     {
       "service": "Roof repair",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Roof repair"
+      "canonical": false,
+      "linkServiceName": "Roofing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "roof repair",
+        "roof leak",
+        "leaking roof"
+      ]
     },
     {
       "service": "Roof replacement",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Roof replacement"
+      "canonical": false,
+      "linkServiceName": "Roofing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "roof replacement",
+        "new roof",
+        "replace roof"
+      ]
     },
     {
       "service": "Shingle replacement",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Shingle replacement"
+      "canonical": false,
+      "linkServiceName": "Roofing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "shingle replacement"
+      ]
     },
     {
       "service": "Gutter install",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Gutter install"
+      "canonical": false,
+      "linkServiceName": "Gutters & downspouts",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "gutter install",
+        "gutter installation"
+      ]
     },
     {
       "service": "Gutter cleaning",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Gutter cleaning"
+      "canonical": false,
+      "linkServiceName": "Gutters & downspouts",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "gutter cleaning",
+        "clean gutters",
+        "clogged gutters"
+      ]
     },
     {
       "service": "Siding repair",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Siding repair"
+      "canonical": false,
+      "linkServiceName": "Siding",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "siding repair"
+      ]
     },
     {
       "service": "Siding install",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Siding install"
+      "canonical": false,
+      "linkServiceName": "Siding",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "siding install",
+        "siding installation"
+      ]
     },
     {
       "service": "Roof inspection",
       "trade": "Roofing & Exteriors",
-      "linkServiceName": "Roof inspection"
+      "canonical": false,
+      "linkServiceName": "Roofing",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "roof inspection"
+      ]
     },
     {
       "service": "Interior painting",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Interior painting"
+      "canonical": true,
+      "linkServiceName": "Interior painting",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "interior painting"
+      ]
     },
     {
       "service": "Exterior painting",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Exterior painting"
+      "canonical": true,
+      "linkServiceName": "Exterior painting",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "exterior painting"
+      ]
     },
     {
       "service": "Drywall repair",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Drywall repair"
+      "canonical": false,
+      "linkServiceName": "Drywall & plastering",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "drywall repair",
+        "hole in drywall",
+        "patch drywall"
+      ]
     },
     {
       "service": "Drywall install",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Drywall install"
+      "canonical": false,
+      "linkServiceName": "Drywall & plastering",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "drywall install",
+        "drywall installation"
+      ]
     },
     {
       "service": "Cabinet painting",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Cabinet painting"
+      "canonical": false,
+      "linkServiceName": null,
+      "mintAllowed": false,
+      "mintType": null,
+      "keywords": [
+        "cabinet painting"
+      ]
     },
     {
       "service": "Deck staining",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Deck staining"
+      "canonical": true,
+      "linkServiceName": "Deck staining",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "deck staining"
+      ]
     },
     {
       "service": "Plaster repair",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Plaster repair"
+      "canonical": false,
+      "linkServiceName": "Drywall & plastering",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "plaster repair"
+      ]
     },
     {
       "service": "Wallpaper removal",
       "trade": "Painting & Drywall",
-      "linkServiceName": "Wallpaper removal"
+      "canonical": false,
+      "linkServiceName": null,
+      "mintAllowed": false,
+      "mintType": null,
+      "keywords": [
+        "wallpaper removal"
+      ]
     },
     {
       "service": "Hardwood install",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Hardwood install"
+      "canonical": false,
+      "linkServiceName": "Flooring",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "hardwood install",
+        "hardwood installation",
+        "install hardwood",
+        "hardwood floors"
+      ]
     },
     {
       "service": "Hardwood refinishing",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Hardwood refinishing"
+      "canonical": true,
+      "linkServiceName": "Hardwood refinishing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "hardwood refinishing"
+      ]
     },
     {
       "service": "Tile install",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Tile install"
+      "canonical": false,
+      "linkServiceName": "Tile installation",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "tile install",
+        "tile installation"
+      ]
     },
     {
       "service": "Vinyl plank install",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Vinyl plank install"
+      "canonical": false,
+      "linkServiceName": "Flooring",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "vinyl plank install",
+        "vinyl plank installation",
+        "vinyl plank",
+        "lvp flooring"
+      ]
     },
     {
       "service": "Laminate install",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Laminate install"
+      "canonical": false,
+      "linkServiceName": "Flooring",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "laminate install",
+        "laminate installation"
+      ]
     },
     {
       "service": "Carpet install",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Carpet install"
+      "canonical": false,
+      "linkServiceName": "Carpet installation",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "carpet install",
+        "carpet installation"
+      ]
     },
     {
       "service": "Bathroom tile",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Bathroom tile"
+      "canonical": false,
+      "linkServiceName": "Tile installation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "bathroom tile",
+        "tile bathroom"
+      ]
     },
     {
       "service": "Backsplash tile",
       "trade": "Flooring & Tile",
-      "linkServiceName": "Backsplash tile"
+      "canonical": false,
+      "linkServiceName": "Tile installation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "backsplash tile"
+      ]
     },
     {
       "service": "Kitchen remodel",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Kitchen remodel"
+      "canonical": true,
+      "linkServiceName": "Kitchen remodel",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "kitchen remodel"
+      ]
     },
     {
       "service": "Bathroom remodel",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Bathroom remodel"
+      "canonical": true,
+      "linkServiceName": "Bathroom remodel",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "bathroom remodel"
+      ]
     },
     {
       "service": "Shower remodel",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Shower remodel"
+      "canonical": false,
+      "linkServiceName": "Bathroom remodel",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "shower remodel",
+        "remodel shower",
+        "new shower"
+      ]
     },
     {
       "service": "Cabinet install",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Cabinet install"
+      "canonical": false,
+      "linkServiceName": "Cabinet installation",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "cabinet install",
+        "cabinet installation"
+      ]
     },
     {
       "service": "Countertop install",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Countertop install"
+      "canonical": false,
+      "linkServiceName": "Countertop installation",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "countertop install",
+        "countertop installation"
+      ]
     },
     {
       "service": "Vanity install",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Vanity install"
+      "canonical": false,
+      "linkServiceName": "Bathroom remodel",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "vanity install",
+        "vanity installation",
+        "install vanity",
+        "bathroom vanity"
+      ]
     },
     {
       "service": "Tub replacement",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Tub replacement"
+      "canonical": false,
+      "linkServiceName": "Bathroom remodel",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "tub replacement"
+      ]
     },
     {
       "service": "Walk-in shower",
       "trade": "Kitchen & Bath",
-      "linkServiceName": "Walk-in shower"
+      "canonical": false,
+      "linkServiceName": "Bathroom remodel",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "walk-in shower"
+      ]
     },
     {
       "service": "Drywall patch",
       "trade": "Handyman",
-      "linkServiceName": "Drywall patch"
+      "canonical": false,
+      "linkServiceName": "Drywall & plastering",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "drywall patch"
+      ]
     },
     {
       "service": "Door repair",
       "trade": "Handyman",
-      "linkServiceName": "Door repair"
+      "canonical": false,
+      "linkServiceName": "General handyman",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "door repair"
+      ]
     },
     {
       "service": "Fence repair",
       "trade": "Handyman",
-      "linkServiceName": "Fence repair"
+      "canonical": false,
+      "linkServiceName": "General handyman",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "fence repair",
+        "fix fence",
+        "fence fell"
+      ]
     },
     {
       "service": "TV mounting",
       "trade": "Handyman",
-      "linkServiceName": "TV mounting"
+      "canonical": true,
+      "linkServiceName": "TV mounting",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "tv mounting"
+      ]
     },
     {
       "service": "Furniture assembly",
       "trade": "Handyman",
-      "linkServiceName": "Furniture assembly"
+      "canonical": true,
+      "linkServiceName": "Furniture assembly",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "furniture assembly"
+      ]
     },
     {
       "service": "Caulking",
       "trade": "Handyman",
-      "linkServiceName": "Caulking"
+      "canonical": false,
+      "linkServiceName": "General handyman",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "caulking"
+      ]
     },
     {
       "service": "Deck repair",
       "trade": "Handyman",
-      "linkServiceName": "Deck repair"
+      "canonical": false,
+      "linkServiceName": "General handyman",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "deck repair",
+        "repair deck",
+        "rotted deck boards"
+      ]
     },
     {
       "service": "General repairs",
       "trade": "Handyman",
-      "linkServiceName": "General repairs"
+      "canonical": false,
+      "linkServiceName": "General handyman",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "general repairs"
+      ]
     },
     {
       "service": "Lawn mowing",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Lawn mowing"
+      "canonical": true,
+      "linkServiceName": "Lawn mowing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "lawn mowing"
+      ]
     },
     {
       "service": "Yard cleanup",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Yard cleanup"
+      "canonical": false,
+      "linkServiceName": "Landscaping",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "yard cleanup",
+        "clean up yard"
+      ]
     },
     {
       "service": "Tree removal",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Tree removal"
+      "canonical": false,
+      "linkServiceName": "Tree removal / trimming",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "tree removal"
+      ]
     },
     {
       "service": "Tree trimming",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Tree trimming"
+      "canonical": false,
+      "linkServiceName": "Tree removal / trimming",
+      "mintAllowed": true,
+      "mintType": "near-duplicate-approved",
+      "keywords": [
+        "tree trimming"
+      ]
     },
     {
       "service": "Mulch install",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Mulch install"
+      "canonical": false,
+      "linkServiceName": "Landscaping",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "mulch install",
+        "mulch installation"
+      ]
     },
     {
       "service": "Hedge trimming",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Hedge trimming"
+      "canonical": false,
+      "linkServiceName": "Landscaping",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "hedge trimming",
+        "trim hedges",
+        "bush trimming"
+      ]
     },
     {
       "service": "Leaf removal",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Leaf removal"
+      "canonical": true,
+      "linkServiceName": "Leaf removal",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "leaf removal"
+      ]
     },
     {
       "service": "Sod install",
       "trade": "Landscaping & Yard",
-      "linkServiceName": "Sod install"
+      "canonical": false,
+      "linkServiceName": "Landscaping",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "sod install",
+        "sod installation"
+      ]
     },
     {
       "service": "Snow removal",
       "trade": "Snow & Ice",
-      "linkServiceName": "Snow removal"
+      "canonical": true,
+      "linkServiceName": "Snow removal",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "snow removal"
+      ]
     },
     {
       "service": "Driveway plowing",
       "trade": "Snow & Ice",
-      "linkServiceName": "Driveway plowing"
+      "canonical": false,
+      "linkServiceName": "Snow Plow",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "driveway plowing",
+        "plow driveway"
+      ]
     },
     {
       "service": "Sidewalk shoveling",
       "trade": "Snow & Ice",
-      "linkServiceName": "Sidewalk shoveling"
+      "canonical": false,
+      "linkServiceName": "Snow removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "sidewalk shoveling"
+      ]
     },
     {
       "service": "Ice dam removal",
       "trade": "Snow & Ice",
-      "linkServiceName": "Ice dam removal"
+      "canonical": false,
+      "linkServiceName": "Snow removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "ice dam removal",
+        "ice dam",
+        "ice dams"
+      ]
     },
     {
       "service": "Salting service",
       "trade": "Snow & Ice",
-      "linkServiceName": "Salting service"
+      "canonical": false,
+      "linkServiceName": "Snow removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "salting service"
+      ]
     },
     {
       "service": "Seasonal snow contract",
       "trade": "Snow & Ice",
-      "linkServiceName": "Seasonal snow contract"
+      "canonical": false,
+      "linkServiceName": "Snow removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "seasonal snow contract"
+      ]
     },
     {
       "service": "Roof snow removal",
       "trade": "Snow & Ice",
-      "linkServiceName": "Roof snow removal"
+      "canonical": false,
+      "linkServiceName": "Snow removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "roof snow removal"
+      ]
     },
     {
       "service": "Walkway clearing",
       "trade": "Snow & Ice",
-      "linkServiceName": "Walkway clearing"
+      "canonical": false,
+      "linkServiceName": "Snow removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "walkway clearing"
+      ]
     },
     {
       "service": "House cleaning",
       "trade": "Cleaning",
-      "linkServiceName": "House cleaning"
+      "canonical": true,
+      "linkServiceName": "House cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "house cleaning"
+      ]
     },
     {
       "service": "Deep cleaning",
       "trade": "Cleaning",
-      "linkServiceName": "Deep cleaning"
+      "canonical": false,
+      "linkServiceName": "House cleaning",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "deep cleaning",
+        "deep clean"
+      ]
     },
     {
       "service": "Move-out cleaning",
       "trade": "Cleaning",
-      "linkServiceName": "Move-out cleaning"
+      "canonical": false,
+      "linkServiceName": "House cleaning",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "move-out cleaning",
+        "move out cleaning",
+        "cleaning before move"
+      ]
     },
     {
       "service": "Move-in cleaning",
       "trade": "Cleaning",
-      "linkServiceName": "Move-in cleaning"
+      "canonical": false,
+      "linkServiceName": "House cleaning",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "move-in cleaning"
+      ]
     },
     {
       "service": "Recurring maid service",
       "trade": "Cleaning",
-      "linkServiceName": "Recurring maid service"
+      "canonical": false,
+      "linkServiceName": "House cleaning",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "recurring maid service",
+        "maid service",
+        "regular house cleaning",
+        "biweekly cleaning"
+      ]
     },
     {
       "service": "Window cleaning",
       "trade": "Cleaning",
-      "linkServiceName": "Window cleaning"
+      "canonical": true,
+      "linkServiceName": "Window cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "window cleaning"
+      ]
     },
     {
       "service": "Carpet cleaning",
       "trade": "Cleaning",
-      "linkServiceName": "Carpet cleaning"
+      "canonical": true,
+      "linkServiceName": "Carpet cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "carpet cleaning"
+      ]
     },
     {
       "service": "Post-construction cleaning",
       "trade": "Cleaning",
-      "linkServiceName": "Post-construction cleaning"
+      "canonical": true,
+      "linkServiceName": "Post-construction cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "post-construction cleaning"
+      ]
     },
     {
       "service": "Pest control",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Pest control"
+      "canonical": true,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "pest control"
+      ]
     },
     {
       "service": "Exterminator visit",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Exterminator visit"
+      "canonical": false,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "exterminator visit",
+        "exterminator"
+      ]
     },
     {
       "service": "Ant treatment",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Ant treatment"
+      "canonical": false,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "ant treatment"
+      ]
     },
     {
       "service": "Mice removal",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Mice removal"
+      "canonical": false,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "mice removal",
+        "mice in house",
+        "mouse problem"
+      ]
     },
     {
       "service": "Wasp nest removal",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Wasp nest removal"
+      "canonical": false,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "wasp nest removal",
+        "wasp nest",
+        "hornets nest"
+      ]
     },
     {
       "service": "Bed bug treatment",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Bed bug treatment"
+      "canonical": false,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "bed bug treatment",
+        "bed bugs"
+      ]
     },
     {
       "service": "Wildlife removal",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Wildlife removal"
+      "canonical": false,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "wildlife removal",
+        "raccoon in attic",
+        "squirrels in attic",
+        "animal removal"
+      ]
     },
     {
       "service": "Termite treatment",
       "trade": "Pest & Wildlife",
-      "linkServiceName": "Termite treatment"
+      "canonical": false,
+      "linkServiceName": "Pest control",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "termite treatment"
+      ]
     },
     {
       "service": "Attic insulation",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Attic insulation"
+      "canonical": false,
+      "linkServiceName": "Insulation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "attic insulation",
+        "insulate attic"
+      ]
     },
     {
       "service": "Wall insulation",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Wall insulation"
+      "canonical": false,
+      "linkServiceName": "Insulation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "wall insulation"
+      ]
     },
     {
       "service": "Air sealing",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Air sealing"
+      "canonical": false,
+      "linkServiceName": "Insulation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "air sealing"
+      ]
     },
     {
       "service": "Energy audit",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Energy audit"
+      "canonical": true,
+      "linkServiceName": "Energy audit",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "energy audit"
+      ]
     },
     {
       "service": "Weatherization",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Weatherization"
+      "canonical": false,
+      "linkServiceName": "Insulation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "weatherization"
+      ]
     },
     {
       "service": "Spray foam insulation",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Spray foam insulation"
+      "canonical": false,
+      "linkServiceName": "Insulation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "spray foam insulation"
+      ]
     },
     {
       "service": "Basement insulation",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Basement insulation"
+      "canonical": false,
+      "linkServiceName": "Insulation",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "basement insulation"
+      ]
     },
     {
       "service": "Duct sealing",
       "trade": "Insulation & Energy",
-      "linkServiceName": "Duct sealing"
+      "canonical": false,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "duct sealing"
+      ]
     },
     {
       "service": "Pool cleaning",
       "trade": "Pool & Spa",
-      "linkServiceName": "Pool cleaning"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "pool cleaning"
+      ]
     },
     {
       "service": "Pool repair",
       "trade": "Pool & Spa",
-      "linkServiceName": "Pool repair"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "pool repair"
+      ]
     },
     {
       "service": "Pool opening",
       "trade": "Pool & Spa",
-      "linkServiceName": "Pool opening"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "pool opening",
+        "open pool"
+      ]
     },
     {
       "service": "Pool closing",
       "trade": "Pool & Spa",
-      "linkServiceName": "Pool closing"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "pool closing",
+        "close pool",
+        "winterize pool"
+      ]
     },
     {
       "service": "Hot tub repair",
       "trade": "Pool & Spa",
-      "linkServiceName": "Hot tub repair"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "hot tub repair"
+      ]
     },
     {
       "service": "Pool liner replacement",
       "trade": "Pool & Spa",
-      "linkServiceName": "Pool liner replacement"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "pool liner replacement"
+      ]
     },
     {
       "service": "Pump repair",
       "trade": "Pool & Spa",
-      "linkServiceName": "Pump repair"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "pump repair"
+      ]
     },
     {
       "service": "Filter cleaning",
       "trade": "Pool & Spa",
-      "linkServiceName": "Filter cleaning"
+      "canonical": false,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "filter cleaning"
+      ]
     },
     {
       "service": "Junk removal",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Junk removal"
+      "canonical": true,
+      "linkServiceName": "Junk removal",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "junk removal"
+      ]
     },
     {
       "service": "Dumpster rental",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Dumpster rental"
+      "canonical": false,
+      "linkServiceName": "Moving & hauling",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "dumpster rental",
+        "rent dumpster"
+      ]
     },
     {
       "service": "Debris hauling",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Debris hauling"
+      "canonical": false,
+      "linkServiceName": "Moving & hauling",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "debris hauling"
+      ]
     },
     {
       "service": "Estate cleanout",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Estate cleanout"
+      "canonical": true,
+      "linkServiceName": "Estate cleanout",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "estate cleanout"
+      ]
     },
     {
       "service": "Furniture removal",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Furniture removal"
+      "canonical": false,
+      "linkServiceName": "Junk removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "furniture removal",
+        "remove furniture",
+        "get rid of couch"
+      ]
     },
     {
       "service": "Appliance removal",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Appliance removal"
+      "canonical": false,
+      "linkServiceName": "Junk removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "appliance removal",
+        "remove old appliance",
+        "haul away fridge"
+      ]
     },
     {
       "service": "Yard debris removal",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Yard debris removal"
+      "canonical": false,
+      "linkServiceName": "Junk removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "yard debris removal"
+      ]
     },
     {
       "service": "Construction debris removal",
       "trade": "Hauling & Dumpsters",
-      "linkServiceName": "Construction debris removal"
+      "canonical": false,
+      "linkServiceName": "Junk removal",
+      "mintAllowed": true,
+      "mintType": "broad-category",
+      "keywords": [
+        "construction debris removal"
+      ]
+    },
+    {
+      "service": "Appliance repair",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Appliance repair",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "appliance repair",
+        "fridge not cooling",
+        "refrigerator stopped",
+        "washer not draining",
+        "washing machine broke",
+        "dryer not heating",
+        "oven not working",
+        "dishwasher leaking",
+        "stove burner",
+        "freezer not freezing"
+      ]
+    },
+    {
+      "service": "Appraisal",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Appraisal",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "home appraisal",
+        "need an appraiser",
+        "house appraised",
+        "appraisal for refinance",
+        "property appraisal"
+      ]
+    },
+    {
+      "service": "Architectural services",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Architectural services",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "architect",
+        "architectural plans",
+        "house plans drawn",
+        "blueprints",
+        "draw up plans",
+        "addition plans"
+      ]
+    },
+    {
+      "service": "Basement finishing",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Basement finishing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "finish my basement",
+        "finishing the basement",
+        "basement remodel",
+        "finished basement",
+        "basement renovation"
+      ]
+    },
+    {
+      "service": "Blinds & shades",
+      "trade": "Handyman",
+      "canonical": true,
+      "linkServiceName": "Blinds & shades",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "blinds installed",
+        "new blinds",
+        "window shades",
+        "install shades",
+        "roman shades",
+        "plantation shutters"
+      ]
+    },
+    {
+      "service": "Cabinet installation",
+      "trade": "Kitchen & Bath",
+      "canonical": true,
+      "linkServiceName": "Cabinet installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "install cabinets",
+        "new kitchen cabinets",
+        "cabinet install",
+        "hang cabinets",
+        "cabinet replacement"
+      ]
+    },
+    {
+      "service": "Carpet installation",
+      "trade": "Flooring & Tile",
+      "canonical": true,
+      "linkServiceName": "Carpet installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "install carpet",
+        "new carpet",
+        "carpet installed",
+        "replace carpet",
+        "carpeting bedrooms"
+      ]
+    },
+    {
+      "service": "Chimney service",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Chimney service",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "chimney sweep",
+        "chimney cleaning",
+        "chimney repair",
+        "chimney cap",
+        "creosote",
+        "chimney inspection"
+      ]
+    },
+    {
+      "service": "Closet organization",
+      "trade": "Handyman",
+      "canonical": true,
+      "linkServiceName": "Closet organization",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "closet organizer",
+        "custom closet",
+        "closet system",
+        "organize my closet",
+        "walk in closet shelves",
+        "closet shelving"
+      ]
+    },
+    {
+      "service": "Commercial & Office Moving",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Commercial & Office Moving",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "office move",
+        "moving our office",
+        "commercial movers",
+        "relocate business",
+        "office relocation"
+      ]
+    },
+    {
+      "service": "Commercial cleaning",
+      "trade": "Cleaning",
+      "canonical": true,
+      "linkServiceName": "Commercial cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "commercial cleaning",
+        "office cleaning",
+        "clean our office",
+        "janitorial",
+        "cleaning for my business",
+        "restaurant cleaning"
+      ]
+    },
+    {
+      "service": "Concrete & patios",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Concrete & patios",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "concrete patio",
+        "pour concrete",
+        "concrete slab",
+        "new patio",
+        "concrete walkway",
+        "stamped concrete",
+        "concrete steps"
+      ]
+    },
+    {
+      "service": "Countertop installation",
+      "trade": "Kitchen & Bath",
+      "canonical": true,
+      "linkServiceName": "Countertop installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "install countertops",
+        "new countertops",
+        "granite countertop",
+        "quartz countertop",
+        "countertop replacement",
+        "butcher block counter"
+      ]
+    },
+    {
+      "service": "Crawl space work",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Crawl space work",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "crawl space",
+        "crawlspace encapsulation",
+        "vapor barrier",
+        "musty crawl",
+        "crawl space insulation"
+      ]
+    },
+    {
+      "service": "Deck building",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Deck building",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "build a deck",
+        "new deck",
+        "deck builder",
+        "replace my deck",
+        "composite deck",
+        "deck construction"
+      ]
+    },
+    {
+      "service": "Demolition",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Demolition",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "demolition",
+        "demo work",
+        "tear down",
+        "knock down wall",
+        "remove old shed",
+        "gut renovation",
+        "tear out"
+      ]
+    },
+    {
+      "service": "Door installation",
+      "trade": "Handyman",
+      "canonical": true,
+      "linkServiceName": "Door installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "install a door",
+        "new front door",
+        "door replacement",
+        "replace exterior door",
+        "storm door install",
+        "hang a door"
+      ]
+    },
+    {
+      "service": "Driveway paving",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Driveway paving",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "pave driveway",
+        "new driveway",
+        "asphalt driveway",
+        "driveway paving",
+        "repave",
+        "gravel driveway"
+      ]
+    },
+    {
+      "service": "Driveway sealcoating",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Driveway sealcoating",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "sealcoat driveway",
+        "seal coating",
+        "seal my driveway",
+        "driveway sealing",
+        "asphalt sealing"
+      ]
+    },
+    {
+      "service": "Dryer vent cleaning",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Dryer vent cleaning",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "dryer vent cleaning",
+        "clean dryer vent",
+        "dryer vent clogged",
+        "lint buildup",
+        "dryer taking forever"
+      ]
+    },
+    {
+      "service": "Drywall & plastering",
+      "trade": "Painting & Drywall",
+      "canonical": true,
+      "linkServiceName": "Drywall & plastering",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "drywall",
+        "sheetrock",
+        "plaster repair",
+        "plaster walls",
+        "drywall installation",
+        "hang drywall",
+        "tape and mud"
+      ]
+    },
+    {
+      "service": "EV charger installation",
+      "trade": "Electrical",
+      "canonical": true,
+      "linkServiceName": "EV charger installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "ev charger",
+        "electric vehicle charger",
+        "tesla charger",
+        "level 2 charger",
+        "chargepoint install",
+        "install charger for my ev"
+      ]
+    },
+    {
+      "service": "Electrical",
+      "trade": "Electrical",
+      "canonical": true,
+      "linkServiceName": "Electrical",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "electrician",
+        "electrical work",
+        "electrical issue",
+        "power out in",
+        "circuit keeps tripping",
+        "sparking outlet"
+      ]
+    },
+    {
+      "service": "Excavation",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Excavation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "excavation",
+        "excavator",
+        "digging for",
+        "site work",
+        "grading my yard",
+        "dig a trench",
+        "land clearing"
+      ]
+    },
+    {
+      "service": "Fence installation",
+      "trade": "Landscaping & Yard",
+      "canonical": true,
+      "linkServiceName": "Fence installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "install a fence",
+        "new fence",
+        "fence installation",
+        "privacy fence",
+        "vinyl fence",
+        "wood fence put up"
+      ]
+    },
+    {
+      "service": "Fire damage restoration",
+      "trade": "Restoration & Environmental",
+      "canonical": true,
+      "linkServiceName": "Fire damage restoration",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "fire damage",
+        "house fire cleanup",
+        "smoke damage",
+        "after the fire",
+        "fire restoration"
+      ]
+    },
+    {
+      "service": "Flooring",
+      "trade": "Flooring & Tile",
+      "canonical": true,
+      "linkServiceName": "Flooring",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "new floors",
+        "flooring installed",
+        "replace flooring",
+        "floor installation",
+        "refinish floors"
+      ]
+    },
+    {
+      "service": "Foundation repair",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Foundation repair",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "foundation repair",
+        "crack in foundation",
+        "foundation crack",
+        "settling foundation",
+        "basement wall bowing",
+        "foundation issues"
+      ]
+    },
+    {
+      "service": "Furniture & Appliance Shipping",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Furniture & Appliance Shipping",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "ship furniture",
+        "shipping a couch",
+        "ship an appliance",
+        "freight furniture",
+        "send furniture to"
+      ]
+    },
+    {
+      "service": "Garage door repair",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Garage door repair",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "garage door repair",
+        "garage door broken",
+        "garage door spring",
+        "garage door opener",
+        "garage door off track",
+        "new garage door"
+      ]
+    },
+    {
+      "service": "General contracting",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "General contracting",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "general contractor",
+        "gc for",
+        "contractor for renovation",
+        "manage my remodel",
+        "full renovation contractor"
+      ]
+    },
+    {
+      "service": "General handyman",
+      "trade": "Handyman",
+      "canonical": true,
+      "linkServiceName": "General handyman",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "handyman",
+        "odd jobs",
+        "honey do list",
+        "small repairs around",
+        "fix a few things",
+        "punch list"
+      ]
+    },
+    {
+      "service": "Generator installation",
+      "trade": "Electrical",
+      "canonical": true,
+      "linkServiceName": "Generator installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "install generator",
+        "whole house generator",
+        "standby generator",
+        "generac install",
+        "generator hookup"
+      ]
+    },
+    {
+      "service": "Glass & shower doors",
+      "trade": "Kitchen & Bath",
+      "canonical": true,
+      "linkServiceName": "Glass & shower doors",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "shower door",
+        "glass shower",
+        "frameless shower",
+        "replace shower glass",
+        "glass door install"
+      ]
+    },
+    {
+      "service": "Gutters & downspouts",
+      "trade": "Roofing & Exteriors",
+      "canonical": true,
+      "linkServiceName": "Gutters & downspouts",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "new gutters",
+        "gutter installation",
+        "replace gutters",
+        "downspout",
+        "seamless gutters",
+        "gutter guards"
+      ]
+    },
+    {
+      "service": "HVAC / AC",
+      "trade": "HVAC",
+      "canonical": true,
+      "linkServiceName": "HVAC / AC",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "hvac",
+        "no heat",
+        "no ac",
+        "air conditioning not working",
+        "furnace not working",
+        "heating system",
+        "ac unit"
+      ]
+    },
+    {
+      "service": "Home additions",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Home additions",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "home addition",
+        "add a room",
+        "addition to our house",
+        "in-law suite",
+        "build an addition",
+        "expand our home"
+      ]
+    },
+    {
+      "service": "Home automation",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Home automation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "home automation",
+        "smart home setup",
+        "smart thermostat install",
+        "automate lights",
+        "smart locks setup"
+      ]
+    },
+    {
+      "service": "Home inspection",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Home inspection",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "home inspector",
+        "home inspection",
+        "inspecting a house",
+        "pre purchase inspection",
+        "inspection before closing"
+      ]
+    },
+    {
+      "service": "Home photography & videography",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Home photography & videography",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "real estate photographer",
+        "listing photos",
+        "house photos for listing",
+        "drone photos of house",
+        "property photography",
+        "real estate video"
+      ]
+    },
+    {
+      "service": "Home security",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Home security",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "security system",
+        "security cameras",
+        "install cameras",
+        "alarm system",
+        "ring doorbell install",
+        "home security setup"
+      ]
+    },
+    {
+      "service": "Home staging",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Home staging",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "home staging",
+        "stage my house",
+        "staging for sale",
+        "stager",
+        "furniture staging"
+      ]
+    },
+    {
+      "service": "Insulation",
+      "trade": "Insulation & Energy",
+      "canonical": true,
+      "linkServiceName": "Insulation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "insulation",
+        "insulate attic",
+        "blown in insulation",
+        "spray foam",
+        "cold rooms",
+        "drafty house"
+      ]
+    },
+    {
+      "service": "Interior design",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Interior design",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "interior designer",
+        "interior design help",
+        "design my living room",
+        "decorate our home",
+        "design consultation"
+      ]
+    },
+    {
+      "service": "International Moving",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "International Moving",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "moving overseas",
+        "international move",
+        "moving to another country",
+        "move abroad",
+        "shipping household overseas"
+      ]
+    },
+    {
+      "service": "International Shipping",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "International Shipping",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "international shipping",
+        "ship overseas",
+        "send boxes abroad",
+        "shipping to europe",
+        "overseas shipping"
+      ]
+    },
+    {
+      "service": "Land surveying",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Land surveying",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "land survey",
+        "surveyor",
+        "property lines",
+        "survey my lot",
+        "boundary survey",
+        "plot plan"
+      ]
+    },
+    {
+      "service": "Landscaping",
+      "trade": "Landscaping & Yard",
+      "canonical": true,
+      "linkServiceName": "Landscaping",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "landscaper",
+        "landscaping",
+        "yard work",
+        "landscape design",
+        "spring cleanup",
+        "fall cleanup"
+      ]
+    },
+    {
+      "service": "Lighting installation",
+      "trade": "Electrical",
+      "canonical": true,
+      "linkServiceName": "Lighting installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "install lighting",
+        "recessed lighting",
+        "light fixtures installed",
+        "pendant lights",
+        "under cabinet lighting",
+        "chandelier install"
+      ]
+    },
+    {
+      "service": "Loading & Unloading",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Loading & Unloading",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "loading help",
+        "unloading truck",
+        "load a moving truck",
+        "labor only movers",
+        "help loading pods",
+        "unload storage unit"
+      ]
+    },
+    {
+      "service": "Local Moving",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Local Moving",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "local movers",
+        "moving across town",
+        "need movers",
+        "moving company",
+        "help moving apartments",
+        "moving next month"
+      ]
+    },
+    {
+      "service": "Locksmith",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Locksmith",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "locksmith",
+        "locked out",
+        "change the locks",
+        "rekey locks",
+        "lock replacement",
+        "key stuck in lock"
+      ]
+    },
+    {
+      "service": "Long-Distance Moving",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Long-Distance Moving",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "long distance movers",
+        "moving out of state",
+        "cross country move",
+        "moving to florida",
+        "interstate movers"
+      ]
+    },
+    {
+      "service": "Masonry",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Masonry",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "mason",
+        "masonry",
+        "stone wall",
+        "brick repair",
+        "repointing",
+        "chimney brick",
+        "stone steps",
+        "block wall"
+      ]
+    },
+    {
+      "service": "Mold remediation",
+      "trade": "Restoration & Environmental",
+      "canonical": true,
+      "linkServiceName": "Mold remediation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "mold remediation",
+        "mold in basement",
+        "black mold",
+        "mold removal",
+        "musty smell mold",
+        "mold testing"
+      ]
+    },
+    {
+      "service": "Moving & hauling",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Moving & hauling",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "need a mover",
+        "moving help",
+        "haul furniture",
+        "move a couch",
+        "pickup truck help",
+        "haul away"
+      ]
+    },
+    {
+      "service": "Oil tank removal",
+      "trade": "Restoration & Environmental",
+      "canonical": true,
+      "linkServiceName": "Oil tank removal",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "oil tank removal",
+        "remove oil tank",
+        "underground oil tank",
+        "abandon oil tank",
+        "tank removal"
+      ]
+    },
+    {
+      "service": "Outdoor lighting",
+      "trade": "Electrical",
+      "canonical": true,
+      "linkServiceName": "Outdoor lighting",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "outdoor lighting",
+        "landscape lighting",
+        "porch light install",
+        "flood lights",
+        "motion sensor light",
+        "exterior lights"
+      ]
+    },
+    {
+      "service": "Packing & Unpacking",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Packing & Unpacking",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "packing help",
+        "pack up my house",
+        "packing service",
+        "unpacking help",
+        "pack boxes for move"
+      ]
+    },
+    {
+      "service": "Plumbing",
+      "trade": "Plumbing",
+      "canonical": true,
+      "linkServiceName": "Plumbing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "plumber",
+        "plumbing issue",
+        "pipe leak",
+        "burst pipe",
+        "no water",
+        "water pressure low"
+      ]
+    },
+    {
+      "service": "Pool service",
+      "trade": "Pool & Spa",
+      "canonical": true,
+      "linkServiceName": "Pool service",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "pool service",
+        "pool maintenance",
+        "open my pool",
+        "close the pool",
+        "pool equipment",
+        "green pool"
+      ]
+    },
+    {
+      "service": "Pressure washing",
+      "trade": "Cleaning",
+      "canonical": true,
+      "linkServiceName": "Pressure washing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "pressure washing",
+        "power washing",
+        "power wash house",
+        "wash siding",
+        "pressure wash driveway",
+        "soft wash"
+      ]
+    },
+    {
+      "service": "Property management",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Property management",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "property manager",
+        "manage my rental",
+        "rental property management",
+        "tenant management",
+        "manage duplex"
+      ]
+    },
+    {
+      "service": "Radon testing",
+      "trade": "Restoration & Environmental",
+      "canonical": true,
+      "linkServiceName": "Radon testing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "radon test",
+        "radon testing",
+        "radon mitigation",
+        "radon levels",
+        "radon system"
+      ]
+    },
+    {
+      "service": "Residential Moving",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Residential Moving",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "moving house",
+        "residential movers",
+        "move our home",
+        "household moving",
+        "movers for my house"
+      ]
+    },
+    {
+      "service": "Retaining walls",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Retaining walls",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "retaining wall",
+        "build retaining wall",
+        "stone retaining",
+        "wall collapsing yard",
+        "tiered wall"
+      ]
+    },
+    {
+      "service": "Roofing",
+      "trade": "Roofing & Exteriors",
+      "canonical": true,
+      "linkServiceName": "Roofing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "roofer",
+        "roofing",
+        "roof leak",
+        "new roof",
+        "shingles missing",
+        "roof replacement"
+      ]
+    },
+    {
+      "service": "Septic services",
+      "trade": "Plumbing",
+      "canonical": true,
+      "linkServiceName": "Septic services",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "septic",
+        "septic pumping",
+        "pump septic tank",
+        "septic inspection",
+        "septic backup",
+        "septic system"
+      ]
+    },
+    {
+      "service": "Sheds",
+      "trade": "Construction & Remodeling",
+      "canonical": true,
+      "linkServiceName": "Sheds",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "build a shed",
+        "new shed",
+        "shed installation",
+        "storage shed",
+        "shed kit assembly",
+        "backyard shed"
+      ]
+    },
+    {
+      "service": "Siding",
+      "trade": "Roofing & Exteriors",
+      "canonical": true,
+      "linkServiceName": "Siding",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "siding",
+        "new siding",
+        "vinyl siding",
+        "siding repair",
+        "replace siding",
+        "cedar shingles siding"
+      ]
+    },
+    {
+      "service": "Snow Plow",
+      "trade": "Snow & Ice",
+      "canonical": true,
+      "linkServiceName": "Snow Plow",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "snow plow",
+        "plow my driveway",
+        "plowing service",
+        "snow plowing contract",
+        "need plowing"
+      ]
+    },
+    {
+      "service": "Solar panel installation",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Solar panel installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "solar panels",
+        "solar installation",
+        "rooftop solar",
+        "solar quote",
+        "install solar"
+      ]
+    },
+    {
+      "service": "Sprinkler & irrigation",
+      "trade": "Landscaping & Yard",
+      "canonical": true,
+      "linkServiceName": "Sprinkler & irrigation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "sprinkler system",
+        "irrigation system",
+        "sprinkler repair",
+        "install sprinklers",
+        "drip irrigation",
+        "sprinkler blowout"
+      ]
+    },
+    {
+      "service": "Storage Services",
+      "trade": "Moving & Storage",
+      "canonical": true,
+      "linkServiceName": "Storage Services",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "storage unit",
+        "need storage",
+        "store furniture",
+        "storage space",
+        "climate controlled storage"
+      ]
+    },
+    {
+      "service": "Structural engineering",
+      "trade": "Design, Inspection & Professional",
+      "canonical": true,
+      "linkServiceName": "Structural engineering",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "structural engineer",
+        "load bearing wall",
+        "beam sizing",
+        "structural assessment",
+        "engineer letter",
+        "remove load bearing"
+      ]
+    },
+    {
+      "service": "Stump grinding",
+      "trade": "Landscaping & Yard",
+      "canonical": true,
+      "linkServiceName": "Stump grinding",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "stump grinding",
+        "grind stump",
+        "stump removal",
+        "remove tree stump"
+      ]
+    },
+    {
+      "service": "Sump pump",
+      "trade": "Plumbing",
+      "canonical": true,
+      "linkServiceName": "Sump pump",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "sump pump",
+        "sump pump failed",
+        "basement flooding pump",
+        "replace sump",
+        "sump pit"
+      ]
+    },
+    {
+      "service": "Tile installation",
+      "trade": "Flooring & Tile",
+      "canonical": true,
+      "linkServiceName": "Tile installation",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "tile installation",
+        "install tile",
+        "tile floor",
+        "tile backsplash install",
+        "porcelain tile",
+        "tile shower"
+      ]
+    },
+    {
+      "service": "Tree removal / trimming",
+      "trade": "Landscaping & Yard",
+      "canonical": true,
+      "linkServiceName": "Tree removal / trimming",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "tree removal",
+        "remove a tree",
+        "tree trimming",
+        "cut down tree",
+        "tree service",
+        "prune trees",
+        "dead tree"
+      ]
+    },
+    {
+      "service": "Water damage restoration",
+      "trade": "Restoration & Environmental",
+      "canonical": true,
+      "linkServiceName": "Water damage restoration",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "water damage",
+        "flooded basement cleanup",
+        "water restoration",
+        "burst pipe damage",
+        "drying out after flood",
+        "water in basement"
+      ]
+    },
+    {
+      "service": "Water filtration",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Water filtration",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "water filtration",
+        "whole house filter",
+        "water softener",
+        "well water filter",
+        "iron filter",
+        "water treatment system"
+      ]
+    },
+    {
+      "service": "Water heater installation & repair",
+      "trade": "Plumbing",
+      "canonical": true,
+      "linkServiceName": "Water heater installation & repair",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "water heater",
+        "hot water heater",
+        "no hot water",
+        "replace water heater",
+        "tankless water heater",
+        "water heater leaking"
+      ]
+    },
+    {
+      "service": "Waterproofing",
+      "trade": "Restoration & Environmental",
+      "canonical": true,
+      "linkServiceName": "Waterproofing",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "waterproofing",
+        "basement waterproofing",
+        "wet basement",
+        "water coming through foundation",
+        "french drain",
+        "basement leak"
+      ]
+    },
+    {
+      "service": "Well services",
+      "trade": "Home Systems & Security",
+      "canonical": true,
+      "linkServiceName": "Well services",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "well pump",
+        "well water",
+        "well service",
+        "no water well",
+        "pressure tank",
+        "well inspection"
+      ]
+    },
+    {
+      "service": "Window replacement",
+      "trade": "Roofing & Exteriors",
+      "canonical": true,
+      "linkServiceName": "Window replacement",
+      "mintAllowed": true,
+      "mintType": "exact",
+      "keywords": [
+        "window replacement",
+        "replace windows",
+        "new windows",
+        "window installation",
+        "drafty windows",
+        "broken window replace"
+      ]
     }
   ]
 }

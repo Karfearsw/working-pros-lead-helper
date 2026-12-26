@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.2.0 — 2026-12-26
+Benji directive: "Anything that we don't have, add all of it. Add all
+of the missing services to it, so we'll have a more extensive search,
+looking more for posts."
+- Catalog expanded to all 106 canonical WorkinPros services by exact
+  name: 85 exact entries added (72 wholly missing — moving/shipping/
+  storage, appraisal/architectural/engineering, staging/photography/
+  security/automation, etc. — plus 13 near-duplicate targets as exact
+  entries). 205 total entries with the existing 120 candidates kept
+  and their mapping intact (21 exact / 16 near-duplicate-approved /
+  81 broad-category / 2 unmapped). Mintable coverage 106/106 exact.
+- Homeowner post-language keywords per service; new `lib/catalog.js`
+  matcher (confidence floor 0.6, human picker override logged,
+  unmapped = no mint logged never guessed). Scoring consumes catalog
+  matches; content script loads the catalog and shows a service
+  picker; mint sends the exact canonical name (was: trade name);
+  service worker re-validates exact name against the catalog
+  fail-closed before calling the relay.
+- Taxonomy: 15 original canonical trades + 5 added buckets (Moving &
+  Storage; Construction & Remodeling; Design, Inspection &
+  Professional; Restoration & Environmental; Home Systems & Security).
+- service-mapping updated to v1.3. Tests: new v3.2 suite (106/106
+  coverage, keyword matching, mint exactness, confidence floor).
+
 ## 3.1.0 — 2026-12-26
 Decisions (Benji + Gabriel, Dec 26): both approval gates removed —
 Gabriel via Courage: "Full go — no conditions, like Benny"; market

@@ -1,4 +1,4 @@
-/* V3.1 service worker: IndexedDB seen-log, persisted egress queue with
+/* V3.2 service worker: IndexedDB seen-log, persisted egress queue with
    batching/backoff (429 Retry-After honored), relay delivery with
    per-install token, link-mint proxy call, webhook setup-import.
    No secrets in bundle: relay URL + install token are per-install Options
@@ -6,8 +6,8 @@
    relay (relay/), never here. Dec 26, 2026: both approval gates removed,
    market = all of New England; human still clicks Post. */
 'use strict';
-importScripts('../lib/scrubber.js', '../lib/egress.js', '../lib/config.js', '../lib/geo.js', '../lib/relay.js');
-const { scrubber, egress, config, geo, relay } = self.WP3;
+importScripts('../lib/scrubber.js', '../lib/egress.js', '../lib/config.js', '../lib/geo.js', '../lib/relay.js', '../lib/catalog.js');
+const { scrubber, egress, config, geo, relay, catalog } = self.WP3;
 
 function idb() {
   return new Promise((resolve, reject) => {
@@ -106,9 +106,27 @@ async function flushQueue() {
 }
 // Link minting via relay (key server-side). Unlocked Dec 26, 2026;
 // outreachApproved is now only a local kill-switch.
-async function mintLink(service, budget) {
+let catalogIndexPromise = null;
+function loadCatalogIndex() {
+  if (!catalogIndexPromise) {
+    catalogIndexPromise = fetch(chrome.runtime.getURL('data/services.json'))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => (j ? catalog.buildIndex(j) : null))
+      .catch(() => null);
+  }
+  return catalogIndexPromise;
+}
+async function mintLink(service, budget, mintMeta) {
   const cfg = await getConfig();
   if (!cfg.outreachApproved) return { ok: false, error: 'outreach kill-switch is on in Options' };
+  // Exact-name guard: mint only canonical mint-allowed names from the
+  // catalog. A trade name or unmapped candidate fails closed, logged.
+  const idx = await loadCatalogIndex();
+  if (!idx) return { ok: false, error: 'catalog_unavailable_no_mint', logged: true };
+  if (!catalog.isMintableName(service, idx)) {
+    console.warn('[WP3] mint refused, unmapped service:', service, mintMeta || {});
+    return { ok: false, error: 'unmapped_service_no_mint', logged: true };
+  }
   const base = relay.relayBase(cfg);
   if (!base) return { ok: false, error: 'relay URL not set in Options' };
   const built = relay.buildMintPayload(service, budget);
@@ -149,8 +167,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     try {
       if (msg.type === 'WP_SEEN') await seenPut(msg.record);
       else if (msg.type === 'WP_EGRESS') { await queueAdd({ record: msg.record, attempts: 0, queuedAt: Date.now() }); flushQueue(); }
+      else if (msg.type === 'WP_MINT_SKIPPED') { console.warn('[WP3] mint skipped (no mint, logged):', msg.record); await seenPut({ wpId: msg.record.wpId + ':mint-skipped', firstSeenAt: msg.record.at, gateOutcome: 'mint_skipped_' + msg.record.reason, sourceCategory: 'mint' }); }
       else if (msg.type === 'WP_WALL') await chrome.storage.local.set({ wp3_wall_at: msg.at, wp3_wall_source: msg.source || 'facebook' });
-      else if (msg.type === 'WP_MINT_LINK') { sendResponse(await mintLink(msg.service, msg.budget)); return; }
+      else if (msg.type === 'WP_MINT_LINK') { sendResponse(await mintLink(msg.service, msg.budget, msg.mintMeta)); return; }
       else if (msg.type === 'WP_IMPORT_WEBHOOK') { sendResponse(await importWebhook(msg.webhookUrl, msg.channel)); return; }
       else if (msg.type === 'WP_STATS') {
         const seen = await tx('seen', 'readonly', (s) => s.getAll());

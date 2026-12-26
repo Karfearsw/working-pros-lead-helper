@@ -1,4 +1,4 @@
-/* Working Pros V3.1 content script — source switcher (Facebook /
+/* Working Pros V3.2 content script — source switcher (Facebook /
    Craigslist / Nextdoor), all-New-England routing, three radars.
    Incremental observer (added nodes only) + idle-slice queue. Human
    clicks Post/Join/Submit/Send — never auto-post/message/join/DM.
@@ -7,8 +7,9 @@
    Selectors are best-effort until verified against live markup. */
 'use strict';
 (function () {
-  const { scoring, config, drafts, url: urlLib, temperature, geo, sources, radars } = window.WP3;
+  const { scoring, catalog, config, drafts, url: urlLib, temperature, geo, sources, radars } = window.WP3;
   let cfg = config.DEFAULT_CONFIG;
+  let catalogIndex = null; // data/services.json, loaded in init()
   let paused = false, panelEl = null, active = null;
   const seenEls = new WeakSet(), queue = [];
   let scheduled = false;
@@ -72,6 +73,7 @@
       text, hoursOld: h, hasPermalink: !!permalink,
       verifiedExists: !!permalink, stillOpen: !!permalink,
       town: townHit && townHit.town, state,
+      catalog: catalogIndex, // all 106 canonical services searchable
     });
     const wpId = await fingerprint(text, scored.trade || 'unknown');
     const radar = radars.classifyRadar({ text, tier: scored.tier, hasDraft: scored.tier !== 'skip' });
@@ -114,8 +116,9 @@
   function ensurePanel() {
     if (panelEl) return panelEl;
     panelEl = document.createElement('div'); panelEl.className = 'wp-panel';
-    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title">Working Pros V3.1 — draft reply</span><button class="wp-panel-close">×</button></div>'
+    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title">Working Pros V3.2 — draft reply</span><button class="wp-panel-close">×</button></div>'
       + '<div class="wp-panel-meta"></div><div class="wp-panel-snippet"></div>'
+      + '<label class="wp-panel-service-label">Service for link <select class="wp-panel-service"></select></label><div class="wp-panel-mint-note"></div>'
       + '<textarea class="wp-panel-draft" rows="6"></textarea><div class="wp-panel-claims"></div>'
       + '<div class="wp-panel-hint">You review and click Post/Send yourself. Nothing auto-posts or auto-DMs. Minted link is per-person; insert it, then post.</div>'
       + '<div class="wp-panel-actions"><button class="wp-btn wp-mint">Mint link + add to draft</button>'
@@ -147,7 +150,25 @@
     p.querySelector('.wp-panel-snippet').textContent = '“' + post.text.slice(0, 320) + '”';
     p.querySelector('.wp-panel-draft').value = post.radar === 'pro'
       ? '' : drafts.buildDraft({ trade: post.scored.trade, noPitch });
-    p.querySelector('.wp-mint').disabled = noPitch || post.radar === 'pro';
+    // Service picker: top catalog matches; top match preselected only at
+    // or above the confidence floor, otherwise the human picks (override
+    // is logged) or no mint happens. Unmapped = no mint, never guessed.
+    const sel = p.querySelector('.wp-panel-service');
+    const matches = (post.scored.serviceMatches || []).filter((mm) => mm.mintAllowed && mm.linkServiceName);
+    sel.innerHTML = '';
+    matches.forEach((mm, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = mm.linkServiceName + ' (' + mm.mintType + ', ' + Math.round(mm.confidence * 100) + '%)';
+      sel.appendChild(o);
+    });
+    sel.disabled = !matches.length;
+    p.querySelector('.wp-panel-mint-note').textContent = !matches.length
+      ? 'No exact service match — no mint (logged, never guessed).'
+      : (matches[0].confidence < catalog.CONFIDENCE_FLOOR
+        ? 'Below confidence floor — pick the exact service yourself to mint.'
+        : '');
+    p.querySelector('.wp-mint').disabled = noPitch || post.radar === 'pro' || !matches.length;
     p.querySelector('.wp-posted').hidden = true; checkClaims(); p.classList.add('wp-open');
   }
   async function onMint() {
@@ -155,7 +176,17 @@
     const btn = panelEl.querySelector('.wp-mint');
     btn.disabled = true; btn.textContent = 'Minting…';
     try {
-      const res = await chrome.runtime.sendMessage({ type: 'WP_MINT_LINK', service: active.scored.trade });
+      const matches = (active.scored.serviceMatches || []).filter((mm) => mm.mintAllowed && mm.linkServiceName);
+      const sel = panelEl.querySelector('.wp-panel-service');
+      const picked = matches[Number(sel.value || 0)] || null;
+      const humanPicked = !!picked && (Number(sel.value || 0) !== 0 || picked.confidence < catalog.CONFIDENCE_FLOOR);
+      const resolved = catalog.resolveMint(picked, { humanPicked });
+      if (!resolved.ok) {
+        // Unmapped / below floor: no mint, logged structured-only.
+        send({ type: 'WP_MINT_SKIPPED', record: { wpId: active.wpId, reason: resolved.error, service: picked ? picked.service : null, confidence: picked ? picked.confidence : null, catalogVersion: catalog.CATALOG_VERSION, at: new Date().toISOString() } });
+        btn.textContent = 'No mint: ' + resolved.error; btn.disabled = false; return;
+      }
+      const res = await chrome.runtime.sendMessage({ type: 'WP_MINT_LINK', service: resolved.service, mintMeta: { mintType: resolved.mintType, confidence: resolved.confidence, floor: resolved.floor, humanOverride: resolved.humanOverride, catalogVersion: resolved.catalogVersion, wpId: active.wpId } });
       if (res && res.ok && res.link) {
         const ta = panelEl.querySelector('.wp-panel-draft');
         if (!ta.value.includes(res.link)) ta.value = ta.value.replace(/\s+$/, '') + ' ' + res.link;
@@ -188,7 +219,7 @@
   function logAction(action) {
     if (!active) return;
     // Structured-only egress. No snippet, no permalink, no name.
-    send({ type: 'WP_EGRESS', record: { wpId: active.wpId, tier: active.scored.tier, fit: active.scored.fit, timing: active.scored.timing, total: active.scored.total, trade: active.scored.trade, town: active.town || undefined, state: active.state || undefined, sourceCategory: source.category, ageBucket: temperature.ageBucket(active.hoursOld), temperature: temperature.temperatureForAgeDays(active.hoursOld / 24), reasons: active.scored.reasons, scoreVersion: active.scored.scoreVersion, consentState: 'none', action } });
+    send({ type: 'WP_EGRESS', record: { wpId: active.wpId, tier: active.scored.tier, fit: active.scored.fit, timing: active.scored.timing, total: active.scored.total, trade: active.scored.trade, subneed: active.scored.linkServiceName || undefined, town: active.town || undefined, state: active.state || undefined, sourceCategory: source.category, ageBucket: temperature.ageBucket(active.hoursOld), temperature: temperature.temperatureForAgeDays(active.hoursOld / 24), reasons: active.scored.reasons, scoreVersion: active.scored.scoreVersion, consentState: 'none', action } });
     panelEl.classList.remove('wp-open'); active = null;
   }
   async function init() {
@@ -196,6 +227,10 @@
       const local = await chrome.storage.local.get('wp3_config');
       cfg = config.mergeConfig(null, local.wp3_config || null);
     } catch (e) {}
+    try {
+      const res = await fetch(chrome.runtime.getURL('data/services.json'));
+      if (res.ok) catalogIndex = catalog.buildIndex(await res.json());
+    } catch (e) { /* catalog unavailable: legacy trade keywords only, mint stays picker-gated */ }
     if (!cfg.detectionEnabled) return;
     if (cfg.sourceMode !== 'all' && cfg.sourceMode !== source.id) return; // source switcher
     if (authWallPresent()) { paused = true; send({ type: 'WP_WALL', at: new Date().toISOString(), source: source.id }); return; }

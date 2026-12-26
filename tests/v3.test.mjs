@@ -41,7 +41,7 @@ test('multi-trade gated', () => {
 test('no permalink gated', () => {
   assert.ok(scoring.scoreCandidate({ ...HOT, hasPermalink: false }).gates.includes('no_permalink'));
 });
-test('canonical trades = 15', () => assert.equal(scoring.TRADES.length, 15));
+test('trades = 15 original + 5 added buckets (v3.2)', () => assert.equal(scoring.TRADES.length, 20));
 test('claim check: per-claim, one verified does not clear others', () => {
   const flags = scoring.claimCheck("I'm available and licensed, I found my guy through Working Pros", ['availability']);
   assert.deepEqual(flags.sort(), ['licensed', 'used_service']);
@@ -107,10 +107,13 @@ test('discovery: join cap + radar expiry', () => {
   const now = Date.now();
   assert.equal(discovery.radarQueue([{ total: 90, firstSeenAt: now - 8 * 864e5 }, { total: 80, firstSeenAt: now }], now).length, 1);
 });
-test('services catalog 100+ under 15 canonical trades', () => {
+test('services catalog: all 106 canonical exact + candidates, 20 trades', () => {
   const cat = JSON.parse(fs.readFileSync(new URL('../data/services.json', import.meta.url)));
-  assert.ok(cat.count >= 100); assert.equal(cat.canonicalTrades.length, 15);
+  assert.equal(cat.canonicalCount, 106);
+  assert.equal(cat.canonicalTrades.length, 20);
+  assert.equal(cat.originalCanonicalTrades15.length, 15);
   assert.ok(cat.services.every((s) => scoring.TRADES.includes(s.trade)));
+  assert.ok(cat.services.every((s) => Array.isArray(s.keywords) && s.keywords.length >= 1));
 });
 test('bundle defaults contain no webhook/key material', () => {
   const defaults = fs.readFileSync(new URL('../config/defaults.json', import.meta.url), 'utf8');
