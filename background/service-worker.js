@@ -228,7 +228,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const e = entries.find((g) => g.slug && msg.slug && g.slug.toLowerCase() === String(msg.slug).toLowerCase());
         if (e && registry.STATUSES.includes(msg.status)) { e.status = msg.status; e.updatedAt = new Date().toISOString(); await saveRegistry(entries); }
       }
-      else if (msg.type === 'WP_REGISTRY_GET') { sendResponse({ ok: true, entries: registry.rankDirectory(await loadRegistry(), msg.opts || {}) }); return; }
+      else if (msg.type === 'WP_REGISTRY_GET') { const all = await loadRegistry(); sendResponse({ ok: true, total: all.length, entries: registry.rankDirectory(all, msg.opts || {}) }); return; }
       else if (msg.type === 'WP_REGISTRY_EXPORT') { sendResponse({ ok: true, payload: registry.buildSyncPayload(await loadRegistry(), null) }); return; }
       else if (msg.type === 'WP_REGISTRY_IMPORT') {
         const parsed = registry.parseSyncPayload(msg.payload);

@@ -199,9 +199,9 @@ test('relay scrub: PII fields dropped server-side', () => {
   const { clean, dropped } = scrubRecord({ wpId: 'WP-1', trade: 'Plumbing', town: 'call 401-555-1234', state: 'RI' });
   assert.equal(clean.state, 'RI'); assert.ok(dropped.includes('town'));
 });
-test('manifest is 3.6.1 with three sources; defaults secret-free', () => {
+test('manifest is 3.6.2 with three sources; defaults secret-free', () => {
   const m = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url)));
-  assert.equal(m.version, '3.6.1');
+  assert.equal(m.version, '3.6.2');
   const matches = m.content_scripts[0].matches.join(' ');
   assert.ok(matches.includes('facebook.com') && matches.includes('craigslist.org') && matches.includes('nextdoor.com'));
   const defaults = fs.readFileSync(new URL('../config/defaults.json', import.meta.url), 'utf8');

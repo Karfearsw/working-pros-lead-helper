@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.2 — 2026-12-26
+Directory display limit raised 40 → 200: the 80-group seed (plus operator-found
+groups) now shows in full; note reads "X of Y groups shown" with the real total.
+
 ## 3.6.1 — 2026-12-26
 Hotfix: Chrome rejected the 3.6.0 manifest ("Too many shortcuts
 specified for 'commands': The maximum is 4"). Only 4 commands carry

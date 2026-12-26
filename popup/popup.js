@@ -70,11 +70,11 @@ chrome.storage.local.get('wp3_config').then(({ wp3_config }) => {
 });
 function loadDirectory() {
   const opts = { query: document.getElementById('dir-query').value, sort: document.getElementById('dir-sort').value,
-    state: document.getElementById('dir-state').value || undefined, limit: 40 };
+    state: document.getElementById('dir-state').value || undefined, limit: 200 };
   chrome.runtime.sendMessage({ type: 'WP_REGISTRY_GET', opts }, (r) => {
     const list = document.getElementById('dir-list');
     if (!r || !r.ok) { list.textContent = 'Directory unavailable.'; return; }
-    document.getElementById('dir-note').textContent = r.entries.length + ' groups shown · seed = watcher history, live counts grow as you browse · syncs to cloud when relay is configured';
+    document.getElementById('dir-note').textContent = r.entries.length + ' of ' + (r.total != null ? r.total : r.entries.length) + ' groups shown · seed = watcher history, live counts grow as you browse · syncs to cloud when relay is configured';
     list.innerHTML = r.entries.map((e, i) => {
       const leads = (e.qualified || 0) + (e.historicalLeads || 0);
       const meta = [e.town && e.state ? e.town + ', ' + e.state : e.state, e.memberCount ? e.memberCount.toLocaleString() + ' members' : null,

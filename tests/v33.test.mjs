@@ -6,9 +6,9 @@ import fs from 'node:fs';
 const read = (rel) => fs.readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
 const exists = (rel) => fs.existsSync(new URL('../' + rel, import.meta.url));
 
-test('manifest 3.6.1 declares full icon set incl. 32px, files on disk', () => {
+test('manifest 3.6.2 declares full icon set incl. 32px, files on disk', () => {
   const m = JSON.parse(read('manifest.json'));
-  assert.equal(m.version, '3.6.1');
+  assert.equal(m.version, '3.6.2');
   for (const size of ['16', '32', '48', '128']) {
     assert.ok(m.icons[size], 'icons.' + size);
     assert.ok(exists(m.icons[size]), m.icons[size] + ' exists');

@@ -83,9 +83,9 @@ test('hotkeys: typing fields ignored, Alt map complete', () => {
   assert.equal(hotkeys.actionForEvent({ altKey: true, ctrlKey: true, key: 'n', target: { tagName: 'BODY' } }), null);
 });
 
-test('manifest 3.6.1: commands registered, registry+hotkeys load, seed web-accessible', () => {
+test('manifest 3.6.2: commands registered, registry+hotkeys load, seed web-accessible', () => {
   const m = JSON.parse(read('manifest.json'));
-  assert.equal(m.version, '3.6.1');
+  assert.equal(m.version, '3.6.2');
   for (const [name, spec] of Object.entries(hotkeys.COMMANDS)) {
     assert.ok(m.commands[name], name);
     if (m.commands[name].suggested_key) assert.equal(m.commands[name].suggested_key.default, spec.suggested);
@@ -119,4 +119,13 @@ test('manifest valid for Chrome: at most 4 commands carry suggested_key', () => 
   // add-group/copy-draft stay bindable commands; in-page Alt+D/Alt+C cover them.
   assert.ok(m.commands['add-group'] && !m.commands['add-group'].suggested_key);
   assert.ok(m.commands['copy-draft'] && !m.commands['copy-draft'].suggested_key);
+});
+
+test('directory display limit covers full seed (v3.6.2: 40 cap hid half the seed)', () => {
+  const popup = read('popup/popup.js');
+  const m = popup.match(/limit:\s*(\d+)/);
+  assert.ok(m, 'popup directory query declares a limit');
+  assert.ok(Number(m[1]) >= seed.entries.length, 'limit ' + m[1] + ' >= seed ' + seed.entries.length);
+  assert.equal(registry.rankDirectory(seed.entries, { limit: Number(m[1]) }).length, registry.rankDirectory(seed.entries, {}).length);
+  assert.ok(popup.includes('of '), 'note shows shown-of-total honestly');
 });
