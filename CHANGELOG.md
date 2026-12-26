@@ -1,5 +1,39 @@
 # Changelog
 
+## 3.1.0 — 2026-12-26
+Decisions (Benji + Gabriel, Dec 26): both approval gates removed —
+Gabriel via Courage: "Full go — no conditions, like Benny"; market
+"All of New England now" (RI MA CT NH ME VT, #hs-hot-leads = all six).
+No webhook rotation: webhook imported at setup into relay storage,
+never hardcoded, never in the zip. Standing rules unchanged: bot never
+posts for anyone, no lead PII into Meta, anonymized/map-only.
+- Relay server (`relay/`, Node stdlib, env-only secrets): per-install
+  token auth (fail-closed), structured-lead forwarding to Discord,
+  `#<state>-leads` channel auto-create on first new-state lead (bot
+  token permitting), link-mint proxy (Gabriel's key server-side only),
+  webhook setup-import endpoint, Craigslist-email + Nextdoor-digest
+  intake endpoints feeding the same pipeline.
+- Source switcher: Facebook / Craigslist / Nextdoor modes with
+  per-source capture flows, permalink rules, auth-wall pause.
+- Three radars, human-operated: Lead (homeowner posts), Reply (draft +
+  minted per-person link, human clicks Post, never auto-post/DM), Pro
+  (public business ads only).
+- /link-mint unlocked (extension panel button + relay proxy);
+  outreachApproved is now only a local kill-switch, default on.
+- Group discovery across all six NE states (candidate search terms per
+  town) + honest join-answer prefill from operator's own town/state;
+  human submits, 8/day cap / 25 ceiling. No auto-join/auto-submit.
+- All-New-England geo: town/state detection, routing contract
+  (#v2-intake + #<state>-leads + #hs-hot-leads when hot).
+- Intake contracts documented (`docs/intake-contracts.md`).
+- Kept intact: 120 services / 15 trades, fit/timing scorer,
+  fail-closed scrubber (+ relay re-check), PII map-only, auth-wall
+  pause, bare-group-URL + temperature boundary fixes.
+- Legacy `backend/` bridge: link-mint gate removed (kill-switch env
+  only); relay supersedes it.
+- Tests: v3 suite updated for gate removal + new v3.1 suite (geo,
+  sources, relay client + server, radars, discovery honesty).
+
 ## 3.0.0 — 2026-12-25
 - New V3 folder built from V2 source; V2 original untouched.
 - SECURITY: hardcoded Discord webhook default removed entirely (was in 3 V2

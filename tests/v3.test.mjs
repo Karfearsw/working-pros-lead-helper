@@ -84,11 +84,15 @@ test('temperature boundaries 7/14/21 inclusive warmer band', () => {
   assert.equal(temperature.temperatureForAgeDays(22), 'cold');
   assert.equal(temperature.temperatureForAgeDays(NaN), 'unknown');
 });
-test('config: remote cannot set urls or outreach gate; join cap ceiling 25', () => {
-  const c = config.mergeConfig({ backendUrl: 'https://evil.example', outreachApproved: true, joinDailyCap: 99, detectionEnabled: false }, null);
-  assert.equal(c.backendUrl, ''); assert.equal(c.outreachApproved, false);
+test('config: remote cannot set urls/tokens/kill-switch; join cap ceiling 25', () => {
+  // Dec 26, 2026: both approval gates removed (Benji + Gabriel "Full go");
+  // outreachApproved defaults true as a local kill-switch only.
+  const c = config.mergeConfig({ backendUrl: 'https://evil.example', relayUrl: 'https://evil.example', installToken: 'wp3_evil', outreachApproved: false, joinDailyCap: 99, detectionEnabled: false }, null);
+  assert.equal(c.backendUrl, ''); assert.equal(c.relayUrl, ''); assert.equal(c.installToken, '');
+  assert.equal(c.outreachApproved, true);
   assert.equal(c.joinDailyCap, 25); assert.equal(c.detectionEnabled, false);
   assert.equal(config.DEFAULT_CONFIG.discordWebhookUrl, '');
+  assert.deepEqual(config.DEFAULT_CONFIG.marketStates, ['RI','MA','CT','NH','ME','VT']);
 });
 test('egress backoff honors Retry-After; dead after 8', () => {
   assert.equal(egress.backoffMs(1, 30), 30000);

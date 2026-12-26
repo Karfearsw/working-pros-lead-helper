@@ -1,13 +1,35 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="options.css"></head>
-<body><h1>Working Pros V3 — Options</h1>
+<body><h1>Working Pros V3.1 — Options</h1>
 <label><input type="checkbox" id="detectionEnabled"> Detection enabled</label>
-<label>Backend bridge URL (optional) <input id="backendUrl" placeholder="https://bridge.example.com"></label>
-<label>Discord webhook URL (optional, per-install, stored locally only) <input id="discordWebhookUrl" placeholder="leave empty for local-only"></label>
-<label>Join requests per day (5–10 cautious, 25 ceiling) <input id="joinDailyCap" type="number" min="1" max="25"></label>
+<label>Source switcher
+<select id="sourceMode">
+  <option value="all">All sources (Facebook + Craigslist + Nextdoor)</option>
+  <option value="facebook">Facebook Groups only</option>
+  <option value="craigslist">Craigslist only</option>
+  <option value="nextdoor">Nextdoor only</option>
+</select></label>
+<h2>Relay (webhooks + link-maker key live server-side)</h2>
+<label>Relay URL <input id="relayUrl" placeholder="https://relay.example.com"></label>
+<label>Per-install token (generated at setup, stored locally only)
+<input id="installToken" placeholder="wp3_…"></label>
+<button id="genToken" type="button">Generate install token</button>
+<p class="hint">Add the generated token to the relay's INSTALL_TOKENS env var.</p>
+<label>Discord webhook import (paste once — sent to relay storage, then cleared here)
+<input id="discordWebhookUrl" placeholder="paste webhook URL to import into relay"></label>
+<label>Webhook channel <input id="webhookChannel" value="#v2-intake"></label>
+<button id="importWebhook" type="button">Import webhook into relay</button>
+<h2>Operator (for honest join answers)</h2>
+<label>Your town <input id="operatorTown" placeholder="the town you actually live in"></label>
+<label>Your state
+<select id="operatorState">
+  <option value="">—</option><option>RI</option><option>MA</option><option>CT</option>
+  <option>NH</option><option>ME</option><option>VT</option>
+</select></label>
+<label>Join requests per day (8 default, 25 ceiling) <input id="joinDailyCap" type="number" min="1" max="25"></label>
 <label>No-pitch groups (comma separated) <input id="noPitchGroups"></label>
 <label>Join-answer bank (JSON: {"groupVanity":["answer 1"]}) — you submit Join yourself
 <textarea id="joinAnswers" rows="5"></textarea></label>
-<label><input type="checkbox" id="outreachApproved"> Outreach/links approved by Benji + Gabriel (owner gate — leave OFF until both say go)</label>
+<label><input type="checkbox" id="outreachApproved"> Outreach/links enabled (both approval gates removed Dec 26, 2026 — this is only a local kill-switch)</label>
 <button id="save">Save</button> <span id="msg"></span>
-<p class="hint">No link-maker key ever goes in this extension. Links are minted server-side.</p>
-<script src="../lib/config.js"></script><script src="options.js"></script></body></html>
+<p class="hint">No link-maker key or webhook ever ships in this extension. Links are minted server-side through the relay; you click Post yourself.</p>
+<script src="../lib/config.js"></script><script src="../lib/relay.js"></script><script src="options.js"></script></body></html>

@@ -1,11 +1,13 @@
-/* V3 service worker: IndexedDB seen-log, persisted egress queue with
-   batching/backoff (429 Retry-After honored), remote-config fetch,
-   optional bridge POST / Discord structured card. No secrets in bundle:
-   webhook/backend are per-install Options values in storage.local only.
-   Link-maker key is server-side only — never requested or stored here. */
+/* V3.1 service worker: IndexedDB seen-log, persisted egress queue with
+   batching/backoff (429 Retry-After honored), relay delivery with
+   per-install token, link-mint proxy call, webhook setup-import.
+   No secrets in bundle: relay URL + install token are per-install Options
+   values in storage.local. Discord webhooks + link-maker key live in the
+   relay (relay/), never here. Dec 26, 2026: both approval gates removed,
+   market = all of New England; human still clicks Post. */
 'use strict';
-importScripts('../lib/scrubber.js', '../lib/egress.js', '../lib/config.js');
-const { scrubber, egress, config } = self.WP3;
+importScripts('../lib/scrubber.js', '../lib/egress.js', '../lib/config.js', '../lib/geo.js', '../lib/relay.js');
+const { scrubber, egress, config, geo, relay } = self.WP3;
 
 function idb() {
   return new Promise((resolve, reject) => {
@@ -41,19 +43,31 @@ async function getConfig() {
 }
 async function refreshRemoteConfig() {
   const cfg = await getConfig();
-  if (!cfg.backendUrl) return;
+  const base = relay.relayBase(cfg) || cfg.backendUrl.replace(/\/$/, '');
+  if (!base) return;
   try {
-    const res = await fetch(cfg.backendUrl.replace(/\/$/, '') + '/config');
+    const res = await fetch(base + relay.ENDPOINTS.config);
     if (!res.ok) return;
-    const remote = await res.json();
-    await chrome.storage.local.set({ wp3_remote: remote }); // mergeConfig filters keys
+    await chrome.storage.local.set({ wp3_remote: await res.json() }); // mergeConfig filters keys
   } catch (e) { /* offline: keep last config */ }
 }
 async function deliver(cfg, record) {
   const { clean, dropped } = scrubber.scrubEgress(record);
   if (dropped.length) console.warn('[WP3] scrubber dropped fields:', dropped.map((d) => d.field + ':' + d.reason).join(' '));
   let sent = false, retryAfter = null;
-  if (cfg.backendUrl) {
+  const base = relay.relayBase(cfg);
+  if (base) {
+    const built = relay.buildLeadPayload(clean, geo.channelsFor(clean));
+    if (!built.ok) throw new Error('relay payload refused: ' + built.error);
+    const res = await fetch(base + relay.ENDPOINTS.leads, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...relay.authHeaders(cfg.installToken) },
+      body: JSON.stringify(built.payload),
+    });
+    if (res.status === 429) retryAfter = Number(res.headers.get('Retry-After')) || null;
+    if (!res.ok) throw Object.assign(new Error('relay ' + res.status), { retryAfter });
+    sent = true;
+  } else if (cfg.backendUrl) { // legacy bridge fallback
     const res = await fetch(cfg.backendUrl.replace(/\/$/, '') + '/bridge/leads', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: 'lead', record: clean }),
@@ -62,7 +76,8 @@ async function deliver(cfg, record) {
     if (!res.ok) throw Object.assign(new Error('bridge ' + res.status), { retryAfter });
     sent = true;
   }
-  if (cfg.discordWebhookUrl && /^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\//.test(cfg.discordWebhookUrl)) {
+  // Direct webhook only as setup-import staging fallback (pre-relay).
+  if (!base && cfg.discordWebhookUrl && /^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\//.test(cfg.discordWebhookUrl)) {
     const res = await fetch(cfg.discordWebhookUrl + '?wait=true', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: egress.intakeCard(clean), username: 'Timmy V2 Intake' }),
@@ -74,7 +89,7 @@ async function deliver(cfg, record) {
     if (!res.ok) throw Object.assign(new Error('discord ' + res.status), { retryAfter });
     sent = true;
   }
-  return sent; // neither configured => local-only, drop from queue
+  return sent; // nothing configured => local-only, drop from queue
 }
 async function flushQueue() {
   const cfg = await getConfig();
@@ -89,18 +104,62 @@ async function flushQueue() {
     }
   }
 }
+// Link minting via relay (key server-side). Unlocked Dec 26, 2026;
+// outreachApproved is now only a local kill-switch.
+async function mintLink(service, budget) {
+  const cfg = await getConfig();
+  if (!cfg.outreachApproved) return { ok: false, error: 'outreach kill-switch is on in Options' };
+  const base = relay.relayBase(cfg);
+  if (!base) return { ok: false, error: 'relay URL not set in Options' };
+  const built = relay.buildMintPayload(service, budget);
+  if (!built.ok) return built;
+  const res = await fetch(base + relay.ENDPOINTS.linkMint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...relay.authHeaders(cfg.installToken) },
+    body: JSON.stringify(built.payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return { ok: false, error: data.error || ('relay ' + res.status) };
+  const link = data.url || data.link || (data.draft && data.draft.url) || null;
+  return { ok: !!link, link, raw: data };
+}
+// Setup import: send pasted webhook to relay storage, then clear locally.
+async function importWebhook(webhookUrl, channel) {
+  const cfg = await getConfig();
+  const base = relay.relayBase(cfg);
+  if (!base) return { ok: false, error: 'relay URL not set in Options' };
+  const built = relay.buildWebhookImport(webhookUrl, channel);
+  if (!built.ok) return built;
+  const res = await fetch(base + relay.ENDPOINTS.webhookImport, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...relay.authHeaders(cfg.installToken) },
+    body: JSON.stringify(built.payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return { ok: false, error: data.error || ('relay ' + res.status) };
+  const local = await chrome.storage.local.get('wp3_config');
+  if (local.wp3_config) {
+    local.wp3_config.discordWebhookUrl = '';
+    await chrome.storage.local.set({ wp3_config: local.wp3_config });
+  }
+  return { ok: true, channel: data.channel, stored: 'relay' };
+}
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   (async () => {
-    if (msg.type === 'WP_SEEN') await seenPut(msg.record);
-    else if (msg.type === 'WP_EGRESS') { await queueAdd({ record: msg.record, attempts: 0, queuedAt: Date.now() }); flushQueue(); }
-    else if (msg.type === 'WP_WALL') await chrome.storage.local.set({ wp3_wall_at: msg.at });
-    else if (msg.type === 'WP_STATS') {
-      const seen = await tx('seen', 'readonly', (s) => s.getAll());
-      const q = await queueAll();
-      sendResponse({ screened: seen.length, qualified: seen.filter((r) => r.gateOutcome === 'hot' || r.gateOutcome === 'standard').length, queued: q.length });
-      return;
-    }
-    sendResponse({ ok: true });
+    try {
+      if (msg.type === 'WP_SEEN') await seenPut(msg.record);
+      else if (msg.type === 'WP_EGRESS') { await queueAdd({ record: msg.record, attempts: 0, queuedAt: Date.now() }); flushQueue(); }
+      else if (msg.type === 'WP_WALL') await chrome.storage.local.set({ wp3_wall_at: msg.at, wp3_wall_source: msg.source || 'facebook' });
+      else if (msg.type === 'WP_MINT_LINK') { sendResponse(await mintLink(msg.service, msg.budget)); return; }
+      else if (msg.type === 'WP_IMPORT_WEBHOOK') { sendResponse(await importWebhook(msg.webhookUrl, msg.channel)); return; }
+      else if (msg.type === 'WP_STATS') {
+        const seen = await tx('seen', 'readonly', (s) => s.getAll());
+        const q = await queueAll();
+        sendResponse({ screened: seen.length, qualified: seen.filter((r) => r.gateOutcome === 'hot' || r.gateOutcome === 'standard').length, queued: q.length });
+        return;
+      }
+      sendResponse({ ok: true });
+    } catch (e) { sendResponse({ ok: false, error: String(e && e.message || e) }); }
   })();
   return true;
 });

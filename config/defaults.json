@@ -1,9 +1,22 @@
 {
-  "configVersion": 3,
+  "configVersion": 4,
   "detectionEnabled": true,
+  "relayUrl": "",
+  "installToken": "",
   "backendUrl": "",
   "discordWebhookUrl": "",
-  "outreachApproved": false,
+  "outreachApproved": true,
+  "sourceMode": "all",
+  "operatorTown": "",
+  "operatorState": "",
+  "marketStates": [
+    "RI",
+    "MA",
+    "CT",
+    "NH",
+    "ME",
+    "VT"
+  ],
   "thresholds": {
     "hotTotal": 75,
     "hotFit": 30,

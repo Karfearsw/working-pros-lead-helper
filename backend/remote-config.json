@@ -1,5 +1,5 @@
 {
-  "configVersion": 3,
+  "configVersion": 4,
   "detectionEnabled": true,
   "thresholds": {
     "hotTotal": 75,
@@ -30,5 +30,13 @@
   ],
   "joinDailyCap": 8,
   "egressBatchSize": 10,
-  "egressFlushSeconds": 30
+  "egressFlushSeconds": 30,
+  "marketStates": [
+    "RI",
+    "MA",
+    "CT",
+    "NH",
+    "ME",
+    "VT"
+  ]
 }
