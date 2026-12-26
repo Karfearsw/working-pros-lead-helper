@@ -1,65 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Working Pros — Options</title>
-  <link rel="stylesheet" href="options.css">
-</head>
-<body>
-  <div class="wrap">
-    <div class="brand"><img src="../images/karfear-lab-logo.png" alt="Karfear Lab" class="brand-logo"></div>
-    <h1>Working Pros Lead Helper · Options</h1>
-
-    <section>
-      <h2>Detection</h2>
-      <label class="row">
-        <input type="checkbox" id="detectionEnabled">
-        Enable lead detection on Facebook group pages
-      </label>
-    </section>
-
-    <section>
-      <h2>Discord webhook</h2>
-      <p class="help">Paste a Discord channel webhook URL to get a message for every logged lead action (posted / dismissed / skipped). Leave blank to keep everything local-only.</p>
-      <input type="url" id="discordWebhookUrl" placeholder="https://discord.com/api/webhooks/…" spellcheck="false">
-    </section>
-
-    <section>
-      <h2>Trade keywords</h2>
-      <p class="help">One per line. A post must contain at least one of these <em>and</em> one request phrase to be flagged.</p>
-      <textarea id="tradeKeywords" rows="8" spellcheck="false"></textarea>
-    </section>
-
-    <section>
-      <h2>Request phrases</h2>
-      <p class="help">One per line. Signals that the poster is asking for help, not offering it.</p>
-      <textarea id="requestPhrases" rows="8" spellcheck="false"></textarea>
-    </section>
-
-    <section>
-      <h2>Target groups</h2>
-      <p class="help">Facebook group vanity names (the part after facebook.com/groups/), one per line. Posts in these groups get priority handling.</p>
-      <textarea id="targetGroups" rows="10" spellcheck="false"></textarea>
-    </section>
-
-    <section>
-      <h2>No-pitch groups</h2>
-      <p class="help">Groups that ban solicitations outright. Drafts in these groups are helpful-only — Working Pros is never mentioned. One per line.</p>
-      <textarea id="noPitchGroups" rows="4" spellcheck="false"></textarea>
-    </section>
-
-    <div class="actions">
-      <button id="save" class="primary">Save</button>
-      <button id="reset">Reset to defaults</button>
-      <span id="savedMsg" class="saved" hidden>Saved ✓</span>
-    </div>
-
-    <footer>
-      Anti-spam rules: this extension never auto-posts, never mass-comments, and never uses fake accounts.
-      It assists a human at human speed — one reply per thread, and you click Facebook's own Post button.
-      <br>Built by <strong>Karfear Lab</strong>.
-    </footer>
-  </div>
-  <script src="options.js"></script>
-</body>
-</html>
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="options.css"></head>
+<body><h1>Working Pros V3 — Options</h1>
+<label><input type="checkbox" id="detectionEnabled"> Detection enabled</label>
+<label>Backend bridge URL (optional) <input id="backendUrl" placeholder="https://bridge.example.com"></label>
+<label>Discord webhook URL (optional, per-install, stored locally only) <input id="discordWebhookUrl" placeholder="leave empty for local-only"></label>
+<label>Join requests per day (5–10 cautious, 25 ceiling) <input id="joinDailyCap" type="number" min="1" max="25"></label>
+<label>No-pitch groups (comma separated) <input id="noPitchGroups"></label>
+<label>Join-answer bank (JSON: {"groupVanity":["answer 1"]}) — you submit Join yourself
+<textarea id="joinAnswers" rows="5"></textarea></label>
+<label><input type="checkbox" id="outreachApproved"> Outreach/links approved by Benji + Gabriel (owner gate — leave OFF until both say go)</label>
+<button id="save">Save</button> <span id="msg"></span>
+<p class="hint">No link-maker key ever goes in this extension. Links are minted server-side.</p>
+<script src="../lib/config.js"></script><script src="options.js"></script></body></html>

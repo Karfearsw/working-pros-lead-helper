@@ -1,79 +1,27 @@
-/* Working Pros — Lead Helper (options script)
- * Reads/writes settings in chrome.storage.sync. No network calls. */
-
 'use strict';
-
-const DEFAULTS = {
-  detectionEnabled: true,
-  discordWebhookUrl: '',
-  tradeKeywords: [
-    'plumber', 'plumbing', 'roofer', 'roofing', 'roof',
-    'hvac', 'heating', 'furnace', 'electrician', 'electrical',
-    'handyman', 'contractor', 'gutter', 'water heater'
-  ],
-  requestPhrases: [
-    'looking for', 'recommend', 'recommendation', 'anyone know',
-    'need a', 'in need of', 'suggestions', 'referral'
-  ],
-  targetGroups: [
-    'OurNK', 'BiggestTownSmallestState', 'eastbayri',
-    'middletownriresidents', 'towniebusiness',
-    'WalthamResidents', 'swampscottnest', 'somerville.ma.community',
-    'DavisSquare', 'QuirkyRoslindaleMessageBoard', 'WatertownStrong',
-    'welcometospringfield', 'FoxboroDiscussion', 'maldenneighborshelping',
-    'TatnuckNewtonSqWorc', 'Rochdale.Mass'
-  ],
-  noPitchGroups: ['DavisSquare']
+const $ = (id)=>document.getElementById(id);
+(async ()=>{
+  const {wp3_config} = await chrome.storage.local.get('wp3_config');
+  const cfg = window.WP3.config.mergeConfig(null, wp3_config||null);
+  $('detectionEnabled').checked = cfg.detectionEnabled;
+  $('backendUrl').value = cfg.backendUrl; $('discordWebhookUrl').value = cfg.discordWebhookUrl;
+  $('joinDailyCap').value = cfg.joinDailyCap; $('noPitchGroups').value = cfg.noPitchGroups.join(', ');
+  $('joinAnswers').value = JSON.stringify(cfg.joinAnswers||{}, null, 2);
+  $('outreachApproved').checked = !!cfg.outreachApproved;
+})();
+$('save').onclick = async ()=>{
+  let joinAnswers = {};
+  try { joinAnswers = JSON.parse($('joinAnswers').value||'{}'); }
+  catch(e){ $('msg').textContent='Join-answer JSON invalid — not saved.'; return; }
+  const cfg = { detectionEnabled:$('detectionEnabled').checked,
+    backendUrl:$('backendUrl').value.trim(), discordWebhookUrl:$('discordWebhookUrl').value.trim(),
+    joinDailyCap: Math.max(1, Math.min(25, Number($('joinDailyCap').value)||8)),
+    noPitchGroups:$('noPitchGroups').value.split(',').map(s=>s.trim()).filter(Boolean),
+    joinAnswers, outreachApproved:$('outreachApproved').checked };
+  // Request optional host permission from this click if a backend/webhook is set.
+  const origins = [cfg.backendUrl, cfg.discordWebhookUrl].filter(Boolean)
+    .map(u=>{ try{return new URL(u).origin+'/*';}catch(e){return null;} }).filter(Boolean);
+  if (origins.length && chrome.permissions) await chrome.permissions.request({origins});
+  await chrome.storage.local.set({wp3_config: cfg});
+  $('msg').textContent='Saved.';
 };
-
-const LIST_FIELDS = ['tradeKeywords', 'requestPhrases', 'targetGroups', 'noPitchGroups'];
-
-function listToText(arr) {
-  return (Array.isArray(arr) ? arr : []).join('\n');
-}
-
-function textToList(text) {
-  return String(text || '')
-    .split('\n')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-async function load() {
-  const stored = await chrome.storage.sync.get(DEFAULTS);
-  document.getElementById('detectionEnabled').checked = stored.detectionEnabled !== false;
-  document.getElementById('discordWebhookUrl').value = stored.discordWebhookUrl || '';
-  for (const field of LIST_FIELDS) {
-    document.getElementById(field).value = listToText(stored[field]);
-  }
-}
-
-async function save() {
-  const settings = {
-    detectionEnabled: document.getElementById('detectionEnabled').checked,
-    discordWebhookUrl: document.getElementById('discordWebhookUrl').value.trim()
-  };
-  for (const field of LIST_FIELDS) {
-    settings[field] = textToList(document.getElementById(field).value);
-  }
-  await chrome.storage.sync.set(settings);
-  const msg = document.getElementById('savedMsg');
-  msg.hidden = false;
-  setTimeout(() => { msg.hidden = true; }, 2000);
-}
-
-async function reset() {
-  if (!window.confirm('Reset all options to defaults?')) return;
-  await chrome.storage.sync.set({ ...DEFAULTS });
-  await load();
-}
-
-document.getElementById('save').addEventListener('click', save);
-document.getElementById('reset').addEventListener('click', reset);
-
-load().catch((e) => {
-  document.querySelector('.wrap').insertAdjacentHTML(
-    'afterbegin',
-    '<p style="color:#b00020">Could not load settings: ' + e.message + '</p>'
-  );
-});

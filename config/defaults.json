@@ -1,0 +1,38 @@
+{
+  "configVersion": 3,
+  "detectionEnabled": true,
+  "backendUrl": "",
+  "discordWebhookUrl": "",
+  "outreachApproved": false,
+  "thresholds": {
+    "hotTotal": 75,
+    "hotFit": 30,
+    "hotTiming": 35,
+    "standardTotal": 55
+  },
+  "targetGroups": [
+    "OurNK",
+    "BiggestTownSmallestState",
+    "eastbayri",
+    "middletownriresidents",
+    "towniebusiness",
+    "WalthamResidents",
+    "swampscottnest",
+    "somerville.ma.community",
+    "DavisSquare",
+    "QuirkyRoslindaleMessageBoard",
+    "WatertownStrong",
+    "welcometospringfield",
+    "FoxboroDiscussion",
+    "maldenneighborshelping",
+    "TatnuckNewtonSqWorc",
+    "Rochdale.Mass"
+  ],
+  "noPitchGroups": [
+    "DavisSquare"
+  ],
+  "joinDailyCap": 8,
+  "joinAnswers": {},
+  "egressBatchSize": 10,
+  "egressFlushSeconds": 30
+}

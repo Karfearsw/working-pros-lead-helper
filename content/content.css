@@ -179,3 +179,6 @@
 .wp-posted:hover {
   background: #1b5e20;
 }
+.wp-badge-hot{background:#c0392b!important;color:#fff!important}
+.wp-badge-standard{background:#e67e22!important;color:#fff!important}
+.wp-panel-claims{color:#c0392b;font-size:12px;margin:6px 0}

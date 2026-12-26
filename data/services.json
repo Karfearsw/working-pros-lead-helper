@@ -1,0 +1,623 @@
+{
+  "version": 1,
+  "canonicalTrades": [
+    "Plumbing",
+    "Electrical",
+    "HVAC",
+    "Roofing & Exteriors",
+    "Painting & Drywall",
+    "Flooring & Tile",
+    "Kitchen & Bath",
+    "Handyman",
+    "Landscaping & Yard",
+    "Snow & Ice",
+    "Cleaning",
+    "Pest & Wildlife",
+    "Insulation & Energy",
+    "Pool & Spa",
+    "Hauling & Dumpsters"
+  ],
+  "count": 120,
+  "services": [
+    {
+      "service": "Drain cleaning",
+      "trade": "Plumbing",
+      "linkServiceName": "Drain cleaning"
+    },
+    {
+      "service": "Leak repair",
+      "trade": "Plumbing",
+      "linkServiceName": "Leak repair"
+    },
+    {
+      "service": "Water heater install",
+      "trade": "Plumbing",
+      "linkServiceName": "Water heater install"
+    },
+    {
+      "service": "Water heater repair",
+      "trade": "Plumbing",
+      "linkServiceName": "Water heater repair"
+    },
+    {
+      "service": "Toilet repair",
+      "trade": "Plumbing",
+      "linkServiceName": "Toilet repair"
+    },
+    {
+      "service": "Faucet install",
+      "trade": "Plumbing",
+      "linkServiceName": "Faucet install"
+    },
+    {
+      "service": "Sewer line repair",
+      "trade": "Plumbing",
+      "linkServiceName": "Sewer line repair"
+    },
+    {
+      "service": "Sump pump install",
+      "trade": "Plumbing",
+      "linkServiceName": "Sump pump install"
+    },
+    {
+      "service": "Outlet install",
+      "trade": "Electrical",
+      "linkServiceName": "Outlet install"
+    },
+    {
+      "service": "Panel upgrade",
+      "trade": "Electrical",
+      "linkServiceName": "Panel upgrade"
+    },
+    {
+      "service": "Ceiling fan install",
+      "trade": "Electrical",
+      "linkServiceName": "Ceiling fan install"
+    },
+    {
+      "service": "Lighting install",
+      "trade": "Electrical",
+      "linkServiceName": "Lighting install"
+    },
+    {
+      "service": "Generator install",
+      "trade": "Electrical",
+      "linkServiceName": "Generator install"
+    },
+    {
+      "service": "Breaker repair",
+      "trade": "Electrical",
+      "linkServiceName": "Breaker repair"
+    },
+    {
+      "service": "EV charger install",
+      "trade": "Electrical",
+      "linkServiceName": "EV charger install"
+    },
+    {
+      "service": "Whole-home rewiring",
+      "trade": "Electrical",
+      "linkServiceName": "Whole-home rewiring"
+    },
+    {
+      "service": "Furnace repair",
+      "trade": "HVAC",
+      "linkServiceName": "Furnace repair"
+    },
+    {
+      "service": "Furnace install",
+      "trade": "HVAC",
+      "linkServiceName": "Furnace install"
+    },
+    {
+      "service": "AC repair",
+      "trade": "HVAC",
+      "linkServiceName": "AC repair"
+    },
+    {
+      "service": "AC install",
+      "trade": "HVAC",
+      "linkServiceName": "AC install"
+    },
+    {
+      "service": "Heat pump install",
+      "trade": "HVAC",
+      "linkServiceName": "Heat pump install"
+    },
+    {
+      "service": "Duct cleaning",
+      "trade": "HVAC",
+      "linkServiceName": "Duct cleaning"
+    },
+    {
+      "service": "Boiler repair",
+      "trade": "HVAC",
+      "linkServiceName": "Boiler repair"
+    },
+    {
+      "service": "Mini split install",
+      "trade": "HVAC",
+      "linkServiceName": "Mini split install"
+    },
+    {
+      "service": "Roof repair",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Roof repair"
+    },
+    {
+      "service": "Roof replacement",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Roof replacement"
+    },
+    {
+      "service": "Shingle replacement",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Shingle replacement"
+    },
+    {
+      "service": "Gutter install",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Gutter install"
+    },
+    {
+      "service": "Gutter cleaning",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Gutter cleaning"
+    },
+    {
+      "service": "Siding repair",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Siding repair"
+    },
+    {
+      "service": "Siding install",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Siding install"
+    },
+    {
+      "service": "Roof inspection",
+      "trade": "Roofing & Exteriors",
+      "linkServiceName": "Roof inspection"
+    },
+    {
+      "service": "Interior painting",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Interior painting"
+    },
+    {
+      "service": "Exterior painting",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Exterior painting"
+    },
+    {
+      "service": "Drywall repair",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Drywall repair"
+    },
+    {
+      "service": "Drywall install",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Drywall install"
+    },
+    {
+      "service": "Cabinet painting",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Cabinet painting"
+    },
+    {
+      "service": "Deck staining",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Deck staining"
+    },
+    {
+      "service": "Plaster repair",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Plaster repair"
+    },
+    {
+      "service": "Wallpaper removal",
+      "trade": "Painting & Drywall",
+      "linkServiceName": "Wallpaper removal"
+    },
+    {
+      "service": "Hardwood install",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Hardwood install"
+    },
+    {
+      "service": "Hardwood refinishing",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Hardwood refinishing"
+    },
+    {
+      "service": "Tile install",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Tile install"
+    },
+    {
+      "service": "Vinyl plank install",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Vinyl plank install"
+    },
+    {
+      "service": "Laminate install",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Laminate install"
+    },
+    {
+      "service": "Carpet install",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Carpet install"
+    },
+    {
+      "service": "Bathroom tile",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Bathroom tile"
+    },
+    {
+      "service": "Backsplash tile",
+      "trade": "Flooring & Tile",
+      "linkServiceName": "Backsplash tile"
+    },
+    {
+      "service": "Kitchen remodel",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Kitchen remodel"
+    },
+    {
+      "service": "Bathroom remodel",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Bathroom remodel"
+    },
+    {
+      "service": "Shower remodel",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Shower remodel"
+    },
+    {
+      "service": "Cabinet install",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Cabinet install"
+    },
+    {
+      "service": "Countertop install",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Countertop install"
+    },
+    {
+      "service": "Vanity install",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Vanity install"
+    },
+    {
+      "service": "Tub replacement",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Tub replacement"
+    },
+    {
+      "service": "Walk-in shower",
+      "trade": "Kitchen & Bath",
+      "linkServiceName": "Walk-in shower"
+    },
+    {
+      "service": "Drywall patch",
+      "trade": "Handyman",
+      "linkServiceName": "Drywall patch"
+    },
+    {
+      "service": "Door repair",
+      "trade": "Handyman",
+      "linkServiceName": "Door repair"
+    },
+    {
+      "service": "Fence repair",
+      "trade": "Handyman",
+      "linkServiceName": "Fence repair"
+    },
+    {
+      "service": "TV mounting",
+      "trade": "Handyman",
+      "linkServiceName": "TV mounting"
+    },
+    {
+      "service": "Furniture assembly",
+      "trade": "Handyman",
+      "linkServiceName": "Furniture assembly"
+    },
+    {
+      "service": "Caulking",
+      "trade": "Handyman",
+      "linkServiceName": "Caulking"
+    },
+    {
+      "service": "Deck repair",
+      "trade": "Handyman",
+      "linkServiceName": "Deck repair"
+    },
+    {
+      "service": "General repairs",
+      "trade": "Handyman",
+      "linkServiceName": "General repairs"
+    },
+    {
+      "service": "Lawn mowing",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Lawn mowing"
+    },
+    {
+      "service": "Yard cleanup",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Yard cleanup"
+    },
+    {
+      "service": "Tree removal",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Tree removal"
+    },
+    {
+      "service": "Tree trimming",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Tree trimming"
+    },
+    {
+      "service": "Mulch install",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Mulch install"
+    },
+    {
+      "service": "Hedge trimming",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Hedge trimming"
+    },
+    {
+      "service": "Leaf removal",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Leaf removal"
+    },
+    {
+      "service": "Sod install",
+      "trade": "Landscaping & Yard",
+      "linkServiceName": "Sod install"
+    },
+    {
+      "service": "Snow removal",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Snow removal"
+    },
+    {
+      "service": "Driveway plowing",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Driveway plowing"
+    },
+    {
+      "service": "Sidewalk shoveling",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Sidewalk shoveling"
+    },
+    {
+      "service": "Ice dam removal",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Ice dam removal"
+    },
+    {
+      "service": "Salting service",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Salting service"
+    },
+    {
+      "service": "Seasonal snow contract",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Seasonal snow contract"
+    },
+    {
+      "service": "Roof snow removal",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Roof snow removal"
+    },
+    {
+      "service": "Walkway clearing",
+      "trade": "Snow & Ice",
+      "linkServiceName": "Walkway clearing"
+    },
+    {
+      "service": "House cleaning",
+      "trade": "Cleaning",
+      "linkServiceName": "House cleaning"
+    },
+    {
+      "service": "Deep cleaning",
+      "trade": "Cleaning",
+      "linkServiceName": "Deep cleaning"
+    },
+    {
+      "service": "Move-out cleaning",
+      "trade": "Cleaning",
+      "linkServiceName": "Move-out cleaning"
+    },
+    {
+      "service": "Move-in cleaning",
+      "trade": "Cleaning",
+      "linkServiceName": "Move-in cleaning"
+    },
+    {
+      "service": "Recurring maid service",
+      "trade": "Cleaning",
+      "linkServiceName": "Recurring maid service"
+    },
+    {
+      "service": "Window cleaning",
+      "trade": "Cleaning",
+      "linkServiceName": "Window cleaning"
+    },
+    {
+      "service": "Carpet cleaning",
+      "trade": "Cleaning",
+      "linkServiceName": "Carpet cleaning"
+    },
+    {
+      "service": "Post-construction cleaning",
+      "trade": "Cleaning",
+      "linkServiceName": "Post-construction cleaning"
+    },
+    {
+      "service": "Pest control",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Pest control"
+    },
+    {
+      "service": "Exterminator visit",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Exterminator visit"
+    },
+    {
+      "service": "Ant treatment",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Ant treatment"
+    },
+    {
+      "service": "Mice removal",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Mice removal"
+    },
+    {
+      "service": "Wasp nest removal",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Wasp nest removal"
+    },
+    {
+      "service": "Bed bug treatment",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Bed bug treatment"
+    },
+    {
+      "service": "Wildlife removal",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Wildlife removal"
+    },
+    {
+      "service": "Termite treatment",
+      "trade": "Pest & Wildlife",
+      "linkServiceName": "Termite treatment"
+    },
+    {
+      "service": "Attic insulation",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Attic insulation"
+    },
+    {
+      "service": "Wall insulation",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Wall insulation"
+    },
+    {
+      "service": "Air sealing",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Air sealing"
+    },
+    {
+      "service": "Energy audit",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Energy audit"
+    },
+    {
+      "service": "Weatherization",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Weatherization"
+    },
+    {
+      "service": "Spray foam insulation",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Spray foam insulation"
+    },
+    {
+      "service": "Basement insulation",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Basement insulation"
+    },
+    {
+      "service": "Duct sealing",
+      "trade": "Insulation & Energy",
+      "linkServiceName": "Duct sealing"
+    },
+    {
+      "service": "Pool cleaning",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Pool cleaning"
+    },
+    {
+      "service": "Pool repair",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Pool repair"
+    },
+    {
+      "service": "Pool opening",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Pool opening"
+    },
+    {
+      "service": "Pool closing",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Pool closing"
+    },
+    {
+      "service": "Hot tub repair",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Hot tub repair"
+    },
+    {
+      "service": "Pool liner replacement",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Pool liner replacement"
+    },
+    {
+      "service": "Pump repair",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Pump repair"
+    },
+    {
+      "service": "Filter cleaning",
+      "trade": "Pool & Spa",
+      "linkServiceName": "Filter cleaning"
+    },
+    {
+      "service": "Junk removal",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Junk removal"
+    },
+    {
+      "service": "Dumpster rental",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Dumpster rental"
+    },
+    {
+      "service": "Debris hauling",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Debris hauling"
+    },
+    {
+      "service": "Estate cleanout",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Estate cleanout"
+    },
+    {
+      "service": "Furniture removal",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Furniture removal"
+    },
+    {
+      "service": "Appliance removal",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Appliance removal"
+    },
+    {
+      "service": "Yard debris removal",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Yard debris removal"
+    },
+    {
+      "service": "Construction debris removal",
+      "trade": "Hauling & Dumpsters",
+      "linkServiceName": "Construction debris removal"
+    }
+  ]
+}

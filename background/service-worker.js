@@ -1,98 +1,113 @@
-/* Working Pros — Lead Helper (background service worker, Manifest V3)
- *
- * Responsibilities:
- *  1. Persist logged lead actions to chrome.storage.local (the lead log).
- *  2. If the user configured a Discord webhook URL in Options, POST each
- *     logged lead to it.
- *
- * This is the ONLY place in the extension that makes external network calls,
- * and only to the user-configured Discord webhook. No analytics, no tracking,
- * no other destinations.
- */
-
+/* V3 service worker: IndexedDB seen-log, persisted egress queue with
+   batching/backoff (429 Retry-After honored), remote-config fetch,
+   optional bridge POST / Discord structured card. No secrets in bundle:
+   webhook/backend are per-install Options values in storage.local only.
+   Link-maker key is server-side only — never requested or stored here. */
 'use strict';
+importScripts('../lib/scrubber.js', '../lib/egress.js', '../lib/config.js');
+const { scrubber, egress, config } = self.WP3;
 
-const LOG_KEY = 'wp_log';
-const MAX_LOG_ENTRIES = 5000;
+function idb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('wp3', 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      const seen = db.createObjectStore('seen', { keyPath: 'wpId' });
+      seen.createIndex('firstSeenAt', 'firstSeenAt');
+      db.createObjectStore('queue', { keyPath: 'id', autoIncrement: true });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function tx(store, mode, fn) {
+  const db = await idb();
+  return new Promise((resolve, reject) => {
+    const t = db.transaction(store, mode), s = t.objectStore(store);
+    const out = fn(s);
+    t.oncomplete = () => resolve(out && out.result !== undefined ? out.result : out);
+    t.onerror = () => reject(t.error);
+  });
+}
+const seenPut = (r) => tx('seen', 'readwrite', (s) => s.put(r));
+const queueAdd = (item) => tx('queue', 'readwrite', (s) => s.add(item));
+const queueAll = () => tx('queue', 'readonly', (s) => s.getAll());
+const queueDelete = (id) => tx('queue', 'readwrite', (s) => s.delete(id));
+const queuePut = (item) => tx('queue', 'readwrite', (s) => s.put(item));
 
-async function getSettings() {
+async function getConfig() {
+  const local = await chrome.storage.local.get(['wp3_config', 'wp3_remote']);
+  return config.mergeConfig(local.wp3_remote || null, local.wp3_config || null);
+}
+async function refreshRemoteConfig() {
+  const cfg = await getConfig();
+  if (!cfg.backendUrl) return;
   try {
-    return await chrome.storage.sync.get({
-      discordWebhookUrl: ''
+    const res = await fetch(cfg.backendUrl.replace(/\/$/, '') + '/config');
+    if (!res.ok) return;
+    const remote = await res.json();
+    await chrome.storage.local.set({ wp3_remote: remote }); // mergeConfig filters keys
+  } catch (e) { /* offline: keep last config */ }
+}
+async function deliver(cfg, record) {
+  const { clean, dropped } = scrubber.scrubEgress(record);
+  if (dropped.length) console.warn('[WP3] scrubber dropped fields:', dropped.map((d) => d.field + ':' + d.reason).join(' '));
+  let sent = false, retryAfter = null;
+  if (cfg.backendUrl) {
+    const res = await fetch(cfg.backendUrl.replace(/\/$/, '') + '/bridge/leads', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'lead', record: clean }),
     });
-  } catch (e) {
-    return { discordWebhookUrl: '' };
+    if (res.status === 429) retryAfter = Number(res.headers.get('Retry-After')) || null;
+    if (!res.ok) throw Object.assign(new Error('bridge ' + res.status), { retryAfter });
+    sent = true;
   }
-}
-
-async function appendToLog(entry) {
-  const data = await chrome.storage.local.get({ [LOG_KEY]: [] });
-  const log = Array.isArray(data[LOG_KEY]) ? data[LOG_KEY] : [];
-  log.push(entry);
-  // Bound growth: keep the most recent entries.
-  const trimmed = log.length > MAX_LOG_ENTRIES ? log.slice(-MAX_LOG_ENTRIES) : log;
-  await chrome.storage.local.set({ [LOG_KEY]: trimmed });
-}
-
-function formatDiscordMessage(entry) {
-  const actionWord = {
-    posted: '✅ Posted a reply',
-    dismissed: '🚫 Dismissed (not a lead)',
-    skipped: '⏭️ Skipped for now'
-  }[entry.action] || entry.action;
-
-  const when = (() => {
-    try {
-      return new Date(entry.timestamp).toLocaleString();
-    } catch (e) {
-      return entry.timestamp;
-    }
-  })();
-
-  return (
-    '**Working Pros lead — ' + actionWord + '**\n' +
-    'Group: ' + (entry.group || 'unknown') + '\n' +
-    'Post: ' + (entry.postUrl || 'unknown') + '\n' +
-    'Snippet: ' + (entry.snippet || '').slice(0, 400) + '\n' +
-    'Time: ' + when
-  );
-}
-
-async function postToDiscord(entry) {
-  const { discordWebhookUrl } = await getSettings();
-  const url = (discordWebhookUrl || '').trim();
-  if (!url) return; // No webhook configured — local log only.
-
-  // Basic sanity check so a typo'd setting fails loudly in the log, not silently.
-  if (!/^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\//.test(url)) {
-    console.warn('[Working Pros] Discord webhook URL does not look like a webhook URL; skipping POST.');
-    return;
-  }
-
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content: formatDiscordMessage(entry) })
+  if (cfg.discordWebhookUrl && /^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\//.test(cfg.discordWebhookUrl)) {
+    const res = await fetch(cfg.discordWebhookUrl + '?wait=true', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: egress.intakeCard(clean), username: 'Timmy V2 Intake' }),
     });
-    if (!res.ok) {
-      console.warn('[Working Pros] Discord webhook POST failed:', res.status);
+    if (res.status === 429) {
+      const body = await res.json().catch(() => ({}));
+      retryAfter = body.retry_after || Number(res.headers.get('Retry-After')) || null;
     }
-  } catch (e) {
-    // Network errors must never break the local logging flow.
-    console.warn('[Working Pros] Discord webhook POST error:', e && e.message);
+    if (!res.ok) throw Object.assign(new Error('discord ' + res.status), { retryAfter });
+    sent = true;
+  }
+  return sent; // neither configured => local-only, drop from queue
+}
+async function flushQueue() {
+  const cfg = await getConfig();
+  const items = await queueAll();
+  const { due } = egress.nextBatch(items, Date.now(), cfg.egressBatchSize);
+  for (const item of due) {
+    try { await deliver(cfg, item.record); await queueDelete(item.id); }
+    catch (e) {
+      const failed = egress.markFailed(item, Date.now(), e.retryAfter);
+      if (failed.dead) { console.warn('[WP3] egress dead-letter', item.record.wpId); await queueDelete(item.id); }
+      else await queuePut(failed);
+    }
   }
 }
-
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'WP_LOG_LEAD' || !message.entry) {
-    return false;
-  }
-  // Keep the message channel open for the async work below.
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   (async () => {
-    await appendToLog(message.entry);
-    await postToDiscord(message.entry);
+    if (msg.type === 'WP_SEEN') await seenPut(msg.record);
+    else if (msg.type === 'WP_EGRESS') { await queueAdd({ record: msg.record, attempts: 0, queuedAt: Date.now() }); flushQueue(); }
+    else if (msg.type === 'WP_WALL') await chrome.storage.local.set({ wp3_wall_at: msg.at });
+    else if (msg.type === 'WP_STATS') {
+      const seen = await tx('seen', 'readonly', (s) => s.getAll());
+      const q = await queueAll();
+      sendResponse({ screened: seen.length, qualified: seen.filter((r) => r.gateOutcome === 'hot' || r.gateOutcome === 'standard').length, queued: q.length });
+      return;
+    }
     sendResponse({ ok: true });
   })();
   return true;
 });
+chrome.alarms.create('wp3-flush', { periodInMinutes: 1 });
+chrome.alarms.create('wp3-config', { periodInMinutes: 60 });
+chrome.alarms.onAlarm.addListener((a) => {
+  if (a.name === 'wp3-flush') flushQueue();
+  if (a.name === 'wp3-config') refreshRemoteConfig();
+});
+chrome.runtime.onInstalled.addListener(() => { refreshRemoteConfig(); });
