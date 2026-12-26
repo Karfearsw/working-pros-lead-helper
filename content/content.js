@@ -105,7 +105,7 @@
     if (el.querySelector(':scope > .wp-badge-wrap')) return;
     const wrap = document.createElement('div'); wrap.className = 'wp-badge-wrap';
     const b = document.createElement('button'); b.type = 'button';
-    b.className = 'wp-badge wp-badge-' + post.scored.tier;
+    b.className = 'wp-badge ' + (post.radar === 'pro' ? 'wp-badge-pro' : 'wp-badge-' + post.scored.tier);
     b.textContent = post.radar === 'pro'
       ? 'Pro ad · ' + (post.scored.trade || 'trade?')
       : (post.scored.tier === 'hot' ? '🔥 Hot ' : 'Lead ') + post.scored.total + ' · ' + post.scored.trade
@@ -116,7 +116,7 @@
   function ensurePanel() {
     if (panelEl) return panelEl;
     panelEl = document.createElement('div'); panelEl.className = 'wp-panel';
-    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title">Working Pros V3.2 — draft reply</span><button class="wp-panel-close">×</button></div>'
+    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#f39c12" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#f39c12" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 11.6 L10.5 8.6 L13.8 11.6 V14.2 H11.6 V12.2 H9.4 V14.2 H7.2 Z" fill="#f39c12"/></svg>Working Pros V3.3 — draft reply</span><button class="wp-panel-close">×</button></div>'
       + '<div class="wp-panel-meta"></div><div class="wp-panel-snippet"></div>'
       + '<label class="wp-panel-service-label">Service for link <select class="wp-panel-service"></select></label><div class="wp-panel-mint-note"></div>'
       + '<textarea class="wp-panel-draft" rows="6"></textarea><div class="wp-panel-claims"></div>'

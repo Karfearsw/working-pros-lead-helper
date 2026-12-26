@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.3.0 — 2026-12-26
+Benji directive: "can we clean up the ui for the extension and ad some
+images and icon". UI cleanup pass only — behavior, guardrails, mint
+exact-name + confidence floor, scrubber/PII rules unchanged.
+- One brand token system across popup, options, and injected panel:
+  Karfear Lab orange on dark navy (from the real logo/icon), light +
+  dark (prefers-color-scheme) readable on every surface.
+- Popup: branded header with icon + All-NE badge, stat cards
+  (Screened/Qualified/Egress queued), source/relay status row with
+  status dot, auth-wall alert state.
+- Options: Karfear Lab logo banner header, section cards
+  (Detection / Relay / Operator) with icon chips, labeled fields,
+  focus states. Every field id and options.js behavior unchanged.
+- Panel/badges: dark branded header with inline SVG house-search mark,
+  hot (red) / standard (amber) / pro (navy+orange) / replied (green)
+  badge states, styled service picker + mint note + claim warnings
+  (previously unstyled), sticky header.
+- Icons: full set 16/32/48/128 (32 added, derived from the real
+  128px icon); action.default_icon declared. Brand logo shipped at
+  images/karfear-lab-logo.png. No external image loads anywhere.
+- Tests: new v3.3 UI-structure suite. 46/46 pass.
+
 ## 3.2.0 — 2026-12-26
 Benji directive: "Anything that we don't have, add all of it. Add all
 of the missing services to it, so we'll have a more extensive search,

@@ -1,8 +1,38 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
-<body><h1>Working Pros V3.2</h1>
-<div id="stats">Loading…</div>
-<div id="mode"></div>
-<div id="wall"></div>
-<p class="hint">All of New England (RI MA CT NH ME VT). Human posts every reply; minted links go in the draft, you click Post.</p>
-<button id="options">Options</button>
-<script src="../lib/config.js"></script><script src="popup.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Working Pros Lead Helper</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="head">
+  <img class="head-icon" src="../icons/icon48.png" alt="" width="34" height="34">
+  <div class="head-text">
+    <h1>Working Pros</h1>
+    <p class="head-sub">Lead Helper · V3.3 · by Karfear Lab</p>
+  </div>
+  <span class="head-badge">All NE</span>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats" aria-label="Session stats">
+    <div class="stat"><span class="num" id="stat-screened">–</span><span class="lbl">Screened</span></div>
+    <div class="stat"><span class="num" id="stat-qualified">–</span><span class="lbl">Qualified</span></div>
+    <div class="stat"><span class="num" id="stat-queued">–</span><span class="lbl">Egress queued</span></div>
+  </section>
+  <p class="stats-note" id="stats-note" hidden></p>
+
+  <section class="status" aria-label="Status">
+    <div class="status-row"><span class="dot dot-ok" id="dot-source"></span><span id="mode">Source: …</span></div>
+    <div class="status-row alert" id="wall" hidden></div>
+  </section>
+
+  <p class="hint">All of New England (RI · MA · CT · NH · ME · VT). Human posts every reply — minted links go in the draft, you click Post.</p>
+
+  <button id="options" class="btn-primary" type="button">Options &amp; setup</button>
+</main>
+<script src="../lib/config.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

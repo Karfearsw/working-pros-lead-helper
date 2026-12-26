@@ -1,107 +1,92 @@
+/* Working Pros Lead Helper — options.
+   Brand tokens from the Karfear Lab logo/icon: orange on dark navy. */
+:root {
+  --ink: #171a26; --ink-2: #222738;
+  --orange: #f39c12; --orange-dark: #d9820a;
+  --bg: #f0f2f5; --card: #ffffff; --text: #1c1e21;
+  --muted: #5f6672; --border: #e2e5ea; --input-border: #ccd0d5;
+  --green: #1e7d32;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161f; --card: #1e2231; --text: #eceef3;
+    --muted: #9aa1b1; --border: #2e3448; --input-border: #3a4159;
+  }
+}
+* { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #1c1e21;
-  background: #f0f2f5;
+  color: var(--text); background: var(--bg);
 }
+.wrap { max-width: 680px; margin: 0 auto; padding: 24px 20px 44px 20px; }
 
-.wrap {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 24px 20px 40px 20px;
-}
-
-h1 {
-  font-size: 20px;
-  margin: 0 0 16px 0;
-}
-
+/* ---- Brand header ---- */
 .brand {
-  text-align: center;
-  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 16px;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
+  border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; color: #fff;
+}
+.brand-logo { width: 150px; height: auto; border-radius: 8px; flex: none; }
+.brand-text h1 { font-size: 19px; margin: 0; letter-spacing: .2px; }
+.brand-sub { font-size: 12.5px; margin: 3px 0 0 0; color: #b9bfce; }
+@media (max-width: 560px) {
+  .brand { flex-direction: column; align-items: flex-start; }
 }
 
-.brand-logo {
-  max-width: 260px;
-  height: auto;
-  border-radius: 8px;
-}
-
+/* ---- Sections ---- */
 section {
-  background: #fff;
-  border: 1px solid #dddfe2;
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px; margin-bottom: 14px;
 }
+h2 { font-size: 15px; margin: 0 0 10px 0; display: flex; align-items: center; gap: 8px; }
+.sec-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 7px; flex: none;
+  background: var(--ink); color: var(--orange); font-size: 13px; font-weight: 700;
+}
+.help { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 12px 0; }
 
-h2 {
-  font-size: 15px;
-  margin: 0 0 8px 0;
+.field { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 14px; }
+.field-note { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.field input, .field select, .field textarea {
+  display: block; width: 100%; margin-top: 6px;
+  font-family: inherit; font-size: 13.5px; font-weight: 400;
+  padding: 9px 11px; border: 1px solid var(--input-border); border-radius: 9px;
+  background: var(--card); color: var(--text);
 }
-
-.help {
-  font-size: 12px;
-  color: #606770;
-  margin: 0 0 8px 0;
+.field textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; resize: vertical;
 }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--orange); outline-offset: 1px; border-color: var(--orange-dark);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 160px; gap: 14px; }
+@media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
 
 .row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  cursor: pointer;
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 13.5px; font-weight: 600; cursor: pointer; margin-bottom: 14px;
 }
+.row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 1px; accent-color: var(--orange-dark); flex: none; }
 
-input[type="url"],
-textarea {
-  width: 100%;
-  box-sizing: border-box;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
-  padding: 8px 10px;
-  border: 1px solid #ccd0d5;
-  border-radius: 8px;
-}
-
-textarea {
-  resize: vertical;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-}
-
+.btn-row { margin: -4px 0 14px 0; }
 button {
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 9px 18px;
-  border-radius: 8px;
-  border: 1px solid #ccd0d5;
-  background: #fff;
-  cursor: pointer;
+  font-family: inherit; font-size: 13.5px; font-weight: 600;
+  padding: 9px 16px; border-radius: 9px;
+  border: 1px solid var(--input-border); background: var(--card);
+  color: var(--text); cursor: pointer;
 }
-
+button:hover { border-color: var(--orange-dark); color: var(--orange-dark); }
 button.primary {
-  background: #0b5fff;
-  border-color: #0b5fff;
-  color: #fff;
+  background: var(--orange); border-color: var(--orange-dark); color: var(--ink);
+  font-weight: 700; padding: 10px 26px;
 }
+button.primary:hover { background: var(--orange-dark); color: #fff; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-.saved {
-  font-size: 13px;
-  color: #2e7d32;
-  font-weight: 600;
-}
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+#msg { font-size: 13px; font-weight: 600; color: var(--green); }
 
-footer {
-  margin-top: 20px;
-  font-size: 12px;
-  color: #606770;
-  line-height: 1.5;
-}
+footer { margin-top: 20px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }

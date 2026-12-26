@@ -1,7 +1,13 @@
 {
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Working Pros Lead Helper V3.2"
+    "default_title": "Working Pros Lead Helper V3.3",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "background": {
     "service_worker": "background/service-worker.js"
@@ -40,9 +46,10 @@
     "*://*.nextdoor.com/*"
   ],
   "icons": {
-    "128": "icons/icon128.png",
     "16": "icons/icon16.png",
-    "48": "icons/icon48.png"
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "manifest_version": 3,
   "name": "Working Pros Lead Helper V3 \u2014 by Karfear Lab",
@@ -54,7 +61,7 @@
     "storage",
     "alarms"
   ],
-  "version": "3.2.0",
+  "version": "3.3.0",
   "web_accessible_resources": [
     {
       "matches": [

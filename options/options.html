@@ -1,35 +1,96 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="options.css"></head>
-<body><h1>Working Pros V3.2 — Options</h1>
-<label><input type="checkbox" id="detectionEnabled"> Detection enabled</label>
-<label>Source switcher
-<select id="sourceMode">
-  <option value="all">All sources (Facebook + Craigslist + Nextdoor)</option>
-  <option value="facebook">Facebook Groups only</option>
-  <option value="craigslist">Craigslist only</option>
-  <option value="nextdoor">Nextdoor only</option>
-</select></label>
-<h2>Relay (webhooks + link-maker key live server-side)</h2>
-<label>Relay URL <input id="relayUrl" placeholder="https://relay.example.com"></label>
-<label>Per-install token (generated at setup, stored locally only)
-<input id="installToken" placeholder="wp3_…"></label>
-<button id="genToken" type="button">Generate install token</button>
-<p class="hint">Add the generated token to the relay's INSTALL_TOKENS env var.</p>
-<label>Discord webhook import (paste once — sent to relay storage, then cleared here)
-<input id="discordWebhookUrl" placeholder="paste webhook URL to import into relay"></label>
-<label>Webhook channel <input id="webhookChannel" value="#v2-intake"></label>
-<button id="importWebhook" type="button">Import webhook into relay</button>
-<h2>Operator (for honest join answers)</h2>
-<label>Your town <input id="operatorTown" placeholder="the town you actually live in"></label>
-<label>Your state
-<select id="operatorState">
-  <option value="">—</option><option>RI</option><option>MA</option><option>CT</option>
-  <option>NH</option><option>ME</option><option>VT</option>
-</select></label>
-<label>Join requests per day (8 default, 25 ceiling) <input id="joinDailyCap" type="number" min="1" max="25"></label>
-<label>No-pitch groups (comma separated) <input id="noPitchGroups"></label>
-<label>Join-answer bank (JSON: {"groupVanity":["answer 1"]}) — you submit Join yourself
-<textarea id="joinAnswers" rows="5"></textarea></label>
-<label><input type="checkbox" id="outreachApproved"> Outreach/links enabled (both approval gates removed Dec 26, 2026 — this is only a local kill-switch)</label>
-<button id="save">Save</button> <span id="msg"></span>
-<p class="hint">No link-maker key or webhook ever ships in this extension. Links are minted server-side through the relay; you click Post yourself.</p>
-<script src="../lib/config.js"></script><script src="../lib/relay.js"></script><script src="options.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Working Pros Lead Helper — Options</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <img class="brand-logo" src="../images/karfear-lab-logo.png" alt="Karfear Lab">
+    <div class="brand-text">
+      <h1>Working Pros Lead Helper</h1>
+      <p class="brand-sub">Options &amp; setup · V3.3 · All of New England</p>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="sec-icon" aria-hidden="true">◎</span> Detection</h2>
+    <label class="row"><input type="checkbox" id="detectionEnabled"> Detection enabled</label>
+    <label class="field">Source switcher
+      <select id="sourceMode">
+        <option value="all">All sources (Facebook + Craigslist + Nextdoor)</option>
+        <option value="facebook">Facebook Groups only</option>
+        <option value="craigslist">Craigslist only</option>
+        <option value="nextdoor">Nextdoor only</option>
+      </select>
+    </label>
+  </section>
+
+  <section>
+    <h2><span class="sec-icon" aria-hidden="true">⇄</span> Relay</h2>
+    <p class="help">Webhooks + link-maker key live server-side in the relay — never in this extension.</p>
+    <label class="field">Relay URL
+      <input id="relayUrl" type="url" placeholder="https://relay.example.com" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">Per-install token <span class="field-note">(generated at setup, stored locally only)</span>
+      <input id="installToken" placeholder="wp3_…" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="btn-row">
+      <button id="genToken" type="button">Generate install token</button>
+    </div>
+    <p class="help">Add the generated token to the relay's INSTALL_TOKENS env var.</p>
+    <label class="field">Discord webhook import <span class="field-note">(paste once — sent to relay storage, then cleared here)</span>
+      <input id="discordWebhookUrl" placeholder="paste webhook URL to import into relay" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">Webhook channel
+      <input id="webhookChannel" value="#v2-intake" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="btn-row">
+      <button id="importWebhook" type="button">Import webhook into relay</button>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="sec-icon" aria-hidden="true">⌂</span> Operator</h2>
+    <p class="help">For honest join answers — your real town and state, never invented.</p>
+    <div class="grid-2">
+      <label class="field">Your town
+        <input id="operatorTown" placeholder="the town you actually live in" autocomplete="off">
+      </label>
+      <label class="field">Your state
+        <select id="operatorState">
+          <option value="">—</option><option>RI</option><option>MA</option><option>CT</option>
+          <option>NH</option><option>ME</option><option>VT</option>
+        </select>
+      </label>
+    </div>
+    <label class="field">Join requests per day <span class="field-note">(8 default, 25 ceiling)</span>
+      <input id="joinDailyCap" type="number" min="1" max="25">
+    </label>
+    <label class="field">No-pitch groups <span class="field-note">(comma separated)</span>
+      <input id="noPitchGroups" autocomplete="off">
+    </label>
+    <label class="field">Join-answer bank <span class="field-note">(JSON: {"groupVanity":["answer 1"]} — you submit Join yourself)</span>
+      <textarea id="joinAnswers" rows="5" spellcheck="false"></textarea>
+    </label>
+    <label class="row"><input type="checkbox" id="outreachApproved"> Outreach/links enabled <span class="field-note">(both approval gates removed Dec 26, 2026 — this is only a local kill-switch)</span></label>
+  </section>
+
+  <div class="actions">
+    <button id="save" class="primary" type="button">Save</button>
+    <span id="msg" role="status"></span>
+  </div>
+
+  <footer>
+    No link-maker key or webhook ever ships in this extension. Links are minted
+    server-side through the relay; you click Post yourself. Found homeowner leads
+    are map-only — no names, emails, or phones ever leave the page.
+  </footer>
+</div>
+<script src="../lib/config.js"></script>
+<script src="../lib/relay.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
