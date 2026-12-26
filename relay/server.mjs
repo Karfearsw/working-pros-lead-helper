@@ -60,7 +60,7 @@ export function createRelay(env = process.env, deps = {}) {
   const fetchFn = deps.fetch || fetch;
   const dataPath = env.RELAY_DATA_PATH || './relay-data.json';
   const ledgerPath = env.LEDGER_PATH || './ledger.jsonl';
-  let state = { webhooks: {}, channels: {} };
+  let state = { webhooks: {}, channels: {}, registry: [] };
   try { state = { ...state, ...JSON.parse(fs.readFileSync(dataPath, 'utf8')) }; } catch { /* first run */ }
   const saveState = () => { try { fs.writeFileSync(dataPath, JSON.stringify(state, null, 2)); } catch { /* read-only fs: keep in memory */ } };
   const tokens = new Set(String(env.INSTALL_TOKENS || '').split(',').map((s) => s.trim()).filter(Boolean));
@@ -176,6 +176,46 @@ export function createRelay(env = process.env, deps = {}) {
           body: JSON.stringify(budget ? { service, budget } : { service }),
         });
         return send(res, upstream.status, await upstream.json().catch(() => ({})));
+      }
+
+      // Shared group directory (v3.6): every install pushes its found
+      // groups + anonymized yield counts; relay merges (counts take
+      // max, never double-count) and serves the union back. Whitelist
+      // scrub: group metadata + counts only, PII structurally refused.
+      if (req.url === '/relay/registry' && (req.method === 'POST' || req.method === 'GET')) {
+        const FIELDS = ['slug','name','town','state','memberCount','status','source','seed','historicalLeads','historicalScans','screened','qualified','badges','hot','lastActiveAt','updatedAt'];
+        const scrubEntry = (e) => {
+          const out = {};
+          for (const f of FIELDS) {
+            const v = e ? e[f] : null;
+            if (typeof v === 'string' && PII_RE.test(v)) continue;
+            out[f] = v === undefined ? null : v;
+          }
+          return out;
+        };
+        if (req.method === 'POST') {
+          const body = await readBody(req);
+          if (!body || body.type !== 'group-registry' || !Array.isArray(body.entries)) {
+            return send(res, 400, { error: 'group-registry payload required' });
+          }
+          const map = new Map((state.registry || []).map((e) => [String(e.slug || e.name || '').toLowerCase(), e]));
+          for (const raw of body.entries.slice(0, 2000)) {
+            const e = scrubEntry(raw);
+            const k = String(e.slug || e.name || '').toLowerCase();
+            if (!k) continue;
+            const prev = map.get(k);
+            if (!prev) { map.set(k, e); continue; }
+            const merged = { ...prev, ...e };
+            for (const f of ['historicalLeads','historicalScans','screened','qualified','badges','hot']) {
+              merged[f] = Math.max(Number(prev[f]) || 0, Number(e[f]) || 0);
+            }
+            if (prev.status === 'joined') merged.status = 'joined';
+            map.set(k, merged);
+          }
+          state.registry = [...map.values()]; saveState();
+          return send(res, 200, { ok: true, entries: state.registry.length });
+        }
+        return send(res, 200, { type: 'group-registry', version: 1, entries: (state.registry || []).map(scrubEntry) });
       }
       return send(res, 404, { error: 'not found' });
     } catch (e) {

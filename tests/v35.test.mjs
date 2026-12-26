@@ -127,9 +127,9 @@ test('permalink: multi_permalinks canonicalizes; bare group URL still rejected',
     'https://www.facebook.com/groups/467123/posts/987/');
 });
 
-test('manifest 3.5.0: extract loads before content; catalog web-accessible (prime suspect cleared)', () => {
+test('manifest 3.6.0: extract loads before content; catalog web-accessible (prime suspect cleared)', () => {
   const m = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url)));
-  assert.equal(m.version, '3.5.0');
+  assert.equal(m.version, '3.6.0');
   const js = m.content_scripts[0].js;
   assert.ok(js.indexOf('lib/extract.js') !== -1 && js.indexOf('lib/extract.js') < js.indexOf('content/content.js'));
   assert.ok(m.web_accessible_resources[0].resources.includes('data/services.json'));
@@ -148,5 +148,5 @@ test('content: badge re-assert, wall unpause, debug record wired', () => {
   assert.match(sw, /topGates/);
   const popup = fs.readFileSync(new URL('../popup/popup.html', import.meta.url), 'utf8');
   assert.match(popup, /debug-last/);
-  assert.match(popup, /V3\.5/);
+  assert.match(popup, /V3.6/);
 });

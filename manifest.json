@@ -1,7 +1,7 @@
 {
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Working Pros Lead Helper V3.5",
+    "default_title": "Working Pros Lead Helper V3.6",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -30,6 +30,8 @@
         "lib/sources.js",
         "lib/radars.js",
         "lib/extract.js",
+        "lib/registry.js",
+        "lib/hotkeys.js",
         "content/content.js"
       ],
       "matches": [
@@ -60,9 +62,10 @@
   "options_page": "options/options.html",
   "permissions": [
     "storage",
-    "alarms"
+    "alarms",
+    "activeTab"
   ],
-  "version": "3.5.0",
+  "version": "3.6.0",
   "web_accessible_resources": [
     {
       "matches": [
@@ -72,8 +75,47 @@
       ],
       "resources": [
         "data/services.json",
-        "config/defaults.json"
+        "config/defaults.json",
+        "data/group-seed.json"
       ]
     }
-  ]
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+L"
+      },
+      "description": "Toggle lead panel / jump to next lead"
+    },
+    "next-lead": {
+      "suggested_key": {
+        "default": "Alt+N"
+      },
+      "description": "Scroll to next qualified lead"
+    },
+    "open-directory": {
+      "suggested_key": {
+        "default": "Alt+G"
+      },
+      "description": "Open group discovery directory (options)"
+    },
+    "scan-now": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Scan current page now"
+    },
+    "add-group": {
+      "suggested_key": {
+        "default": "Alt+D"
+      },
+      "description": "Add current group to directory"
+    },
+    "copy-draft": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "Copy draft for focused lead"
+    }
+  }
 }

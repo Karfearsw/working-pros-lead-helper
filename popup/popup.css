@@ -16,7 +16,7 @@
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0; width: 320px;
+  margin: 0; width: 380px;
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--text); background: var(--bg);
 }
@@ -73,3 +73,19 @@ body {
 .debug-title { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; opacity: .75; }
 .debug-body { font-size: 12px; line-height: 1.5; margin-top: 3px; word-break: break-word; }
 .debug-body:empty { display: none; }
+
+/* v3.6 tabs + group directory */
+.tabs{display:flex;gap:6px;padding:10px 14px 0}
+.tab{flex:1;padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--muted);font:600 12.5px inherit;cursor:pointer}
+.tab-active{background:var(--ink);color:#fff;border-color:var(--orange)}
+.dir-controls,.dir-find{display:flex;gap:6px;margin-bottom:8px}
+.dir-controls input,.dir-find input{flex:1;min-width:0}
+.dir-controls input,.dir-controls select,.dir-find input,.dir-find select,.dir-find button{padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:12.5px inherit}
+.dir-find button{background:var(--orange);border-color:var(--orange-dark);color:#171a26;font-weight:700;cursor:pointer}
+.dir-list{display:grid;gap:8px;max-height:420px;overflow:auto}
+.dir-row{display:flex;gap:8px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:10px;padding:9px 10px}
+.dir-main{flex:1;min-width:0}.dir-name{font-weight:700;font-size:13px}
+.dir-meta{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.dir-actions{display:grid;gap:5px;align-content:start}
+.dir-actions button,.dir-actions select{padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font:600 11.5px inherit;cursor:pointer}
+.dir-answers{font-size:12px;margin-top:7px;display:grid;gap:6px;background:var(--bg);border-radius:8px;padding:8px}

@@ -10,12 +10,16 @@
   <img class="head-icon" src="../icons/icon48.png" alt="" width="34" height="34">
   <div class="head-text">
     <h1>Working Pros</h1>
-    <p class="head-sub">Lead Helper · V3.5 · by Karfear Lab</p>
+    <p class="head-sub">Lead Helper · V3.6 · by Karfear Lab</p>
   </div>
   <span class="head-badge">All NE</span>
 </header>
 
-<main class="wrap">
+<nav class="tabs" role="tablist">
+  <button id="tab-stats" class="tab tab-active" type="button">Stats</button>
+  <button id="tab-groups" class="tab" type="button">Group directory</button>
+</nav>
+<main class="wrap" id="view-stats">
   <section class="stats" id="stats" aria-label="Session stats">
     <div class="stat"><span class="num" id="stat-screened">–</span><span class="lbl">Screened</span></div>
     <div class="stat"><span class="num" id="stat-qualified">–</span><span class="lbl">Qualified</span></div>
@@ -35,11 +39,43 @@
     <div class="debug-body" id="debug-catalog"></div>
   </section>
 
+  <section class="debug" aria-label="Content script heartbeat">
+    <div class="debug-title">Extension heartbeat</div>
+    <div class="debug-body" id="debug-heartbeat">no tab report yet — open a group page</div>
+    <div class="debug-body"><button id="reset-stats" type="button">Reset session counters</button></div>
+  </section>
+  <section class="debug" aria-label="Keyboard shortcuts">
+    <div class="debug-title">Hotkeys (remap: chrome://extensions/shortcuts)</div>
+    <div class="debug-body">Alt+L panel · Alt+N next lead · Alt+G directory · Alt+S scan now · Alt+D add group · Alt+C copy draft</div>
+  </section>
   <p class="hint">All of New England (RI · MA · CT · NH · ME · VT). Human posts every reply — minted links go in the draft, you click Post.</p>
 
   <button id="options" class="btn-primary" type="button">Options &amp; setup</button>
 </main>
+
+<main class="wrap" id="view-groups" hidden>
+  <p class="hint">Shared directory ranked by lead yield. <b>Join</b> opens the group — you click Join and answer questions yourself. Nothing auto-joins.</p>
+  <div class="dir-controls">
+    <input id="dir-query" type="search" placeholder="Search town, group, state…">
+    <select id="dir-sort">
+      <option value="yield">Sort: yield</option><option value="leads">Sort: leads</option>
+      <option value="members">Sort: members</option><option value="recent">Sort: recent</option>
+      <option value="name">Sort: name</option>
+    </select>
+    <select id="dir-state"><option value="">All NE</option><option>RI</option><option>MA</option><option>CT</option><option>NH</option><option>ME</option><option>VT</option></select>
+  </div>
+  <div class="dir-find">
+    <input id="find-town" type="text" placeholder="Town (e.g. Warwick)">
+    <select id="find-pattern"><option>Residents</option><option>Discussion</option><option>Neighbors</option><option>Community</option></select>
+    <button id="find-groups" type="button">Find groups</button>
+  </div>
+  <div id="dir-list" class="dir-list">Loading directory…</div>
+  <p class="hint" id="dir-note"></p>
+</main>
 <script src="../lib/config.js"></script>
+<script src="../lib/geo.js"></script>
+<script src="../lib/discovery.js"></script>
+<script src="../lib/registry.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

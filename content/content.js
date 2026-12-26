@@ -1,4 +1,4 @@
-/* Working Pros V3.5 content script — source switcher (Facebook /
+/* Working Pros V3.6 content script — source switcher (Facebook /
    Craigslist / Nextdoor), all-New-England routing, three radars.
    Incremental observer (added nodes only) + idle-slice queue. Human
    clicks Post/Join/Submit/Send — never auto-post/message/join/DM.
@@ -7,7 +7,7 @@
    Selectors are best-effort until verified against live markup. */
 'use strict';
 (function () {
-  const { scoring, catalog, config, drafts, url: urlLib, temperature, geo, sources, radars, extract } = window.WP3;
+  const { scoring, catalog, config, drafts, url: urlLib, temperature, geo, sources, radars, extract, registry, hotkeys } = window.WP3;
   let cfg = config.DEFAULT_CONFIG;
   let catalogIndex = null; // data/services.json, loaded in init()
   let paused = false, panelEl = null, active = null;
@@ -138,7 +138,7 @@
     const wpId = await fingerprint(text, scored.trade || 'unknown');
     const radar = radars.classifyRadar({ text, tier: scored.tier, hasDraft: scored.tier !== 'skip' });
     // Timestamped seen-log for EVERY evaluated post (denominator fix).
-    send({ type: 'WP_SEEN', record: { wpId, firstSeenAt: new Date().toISOString(), sourceCategory: source.category, gateOutcome: scored.gates[0] || scored.tier, tier: scored.tier, gates: scored.gates, trade: scored.trade, fit: scored.fit, timing: scored.timing, total: scored.total, scoreVersion: scored.scoreVersion, textLen: text.length, extractionSource: picked.source, hasPermalink: !!permalink, ageHours: Number.isFinite(h) ? Math.round(h * 10) / 10 : null, catalogLoaded } });
+    send({ type: 'WP_SEEN', group: source.id === 'facebook' ? groupVanity() : null, record: { wpId, group: source.id === 'facebook' ? groupVanity() : null, town: town || undefined, state: state || undefined, firstSeenAt: new Date().toISOString(), sourceCategory: source.category, gateOutcome: scored.gates[0] || scored.tier, tier: scored.tier, gates: scored.gates, trade: scored.trade, fit: scored.fit, timing: scored.timing, total: scored.total, scoreVersion: scored.scoreVersion, textLen: text.length, extractionSource: picked.source, hasPermalink: !!permalink, ageHours: Number.isFinite(h) ? Math.round(h * 10) / 10 : null, catalogLoaded } });
     // Pro-radar badge only for an actual trade ad — a website-building
     // offer is not a home-service pro (v3.4 false-positive discipline).
     if (scored.tier === 'skip' && !(radar === 'pro' && scored.trade)) return;
@@ -191,7 +191,7 @@
   function ensurePanel() {
     if (panelEl) return panelEl;
     panelEl = document.createElement('div'); panelEl.className = 'wp-panel';
-    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#f39c12" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#f39c12" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 11.6 L10.5 8.6 L13.8 11.6 V14.2 H11.6 V12.2 H9.4 V14.2 H7.2 Z" fill="#f39c12"/></svg>Working Pros V3.5 — draft reply</span><button class="wp-panel-close">×</button></div>'
+    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#f39c12" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#f39c12" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 11.6 L10.5 8.6 L13.8 11.6 V14.2 H11.6 V12.2 H9.4 V14.2 H7.2 Z" fill="#f39c12"/></svg>Working Pros V3.6 — draft reply</span><button class="wp-panel-close">×</button></div>'
       + '<div class="wp-panel-meta"></div><div class="wp-panel-snippet"></div>'
       + '<label class="wp-panel-service-label">Service for link <select class="wp-panel-service"></select></label><div class="wp-panel-mint-note"></div>'
       + '<textarea class="wp-panel-draft" rows="6"></textarea><div class="wp-panel-claims"></div>'
@@ -342,5 +342,81 @@
       reassertBadges();
     }, 15000);
   }
-  init();
+
+  // ---- v3.6: group directory capture, heartbeat, hotkeys ----
+  let sessionScreened = 0, sessionQualified = 0, leadCursor = -1;
+  const _origProcess = process;
+  process = async function (el) { const before = badgeRegistry.size; await _origProcess(el); sessionScreened++; if (badgeRegistry.size > before) sessionQualified++; };
+  function toast(msg) {
+    let t = document.querySelector('.wp-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'wp-toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('wp-toast-show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('wp-toast-show'), 2600);
+  }
+  function heartbeat() {
+    send({ type: 'WP_HEARTBEAT', source: source.id, group: source.id === 'facebook' ? groupVanity() : null,
+      url: location.origin + location.pathname, badges: badgeRegistry.size,
+      sessionScreened, sessionQualified, paused, catalogLoaded, at: new Date().toISOString() });
+  }
+  function captureCurrentGroup(announce) {
+    if (source.id !== 'facebook') { if (announce) toast('Working Pros: open a Facebook group to add it'); return null; }
+    const h1 = document.querySelector('h1');
+    const entry = registry.parseGroupCapture({
+      url: location.href, title: document.title,
+      heading: h1 ? collapse(h1.textContent) : '',
+      bodyText: document.body ? document.body.innerText.slice(0, 6000) : '',
+    }, geo.groupContext);
+    if (!entry) { if (announce) toast('Working Pros: no group detected on this page'); return null; }
+    send({ type: 'WP_GROUP_CAPTURE', entry });
+    if (announce) toast('Working Pros: added "' + entry.name + '" to directory (' + entry.status + ')');
+    return entry;
+  }
+  function nextLead() {
+    const posts = [...badgeRegistry.values()].filter((p) => p.el.isConnected);
+    if (!posts.length) { toast('Working Pros: no qualified leads badged on this page yet'); return null; }
+    leadCursor = (leadCursor + 1) % posts.length;
+    const post = posts[leadCursor];
+    post.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    post.el.classList.add('wp-lead-focus');
+    setTimeout(() => post.el.classList.remove('wp-lead-focus'), 2400);
+    active = post;
+    toast('Working Pros: lead ' + (leadCursor + 1) + '/' + posts.length + ' · ' + post.scored.tier + ' ' + post.scored.total + ' · ' + post.scored.trade + ' (Alt+L opens panel, Alt+C copies draft)');
+    return post;
+  }
+  async function copyDraft() {
+    const post = active || nextLead();
+    if (!post) return;
+    const text = drafts.buildDraft({ trade: post.scored.trade, noPitch: false });
+    try { await navigator.clipboard.writeText(text); toast('Working Pros: draft copied — paste it yourself, you click Post'); }
+    catch (e) { openPanel(post); toast('Working Pros: clipboard blocked — draft is in the panel'); }
+  }
+  function runAction(action) {
+    if (action === 'toggle-panel') {
+      if (panelEl && panelEl.classList.contains('wp-open')) { panelEl.classList.remove('wp-open'); toast('Working Pros: panel closed'); }
+      else { const post = active || nextLead(); if (post) { openPanel(post); toast('Working Pros: panel open'); } }
+    } else if (action === 'next-lead') nextLead();
+    else if (action === 'scan-now') { scanAll(); heartbeat(); toast('Working Pros: scanning this page now'); }
+    else if (action === 'add-group') captureCurrentGroup(true);
+    else if (action === 'copy-draft') copyDraft();
+    else if (action === 'open-directory') { send({ type: 'WP_OPEN_DIRECTORY' }); toast('Working Pros: opening group directory'); }
+  }
+  document.addEventListener('keydown', (ev) => {
+    const action = hotkeys.actionForEvent(ev); // typing fields ignored
+    if (action) { ev.preventDefault(); runAction(action); }
+  }, true);
+  try {
+    chrome.runtime.onMessage.addListener((msg) => {
+      if (msg && msg.type === 'WP_COMMAND' && msg.action) runAction(msg.action);
+    });
+  } catch (e) {}
+  function mountAddGroupButton() {
+    if (source.id !== 'facebook' || document.querySelector('.wp-add-group')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'wp-add-group';
+    b.textContent = '+ Add group to directory';
+    b.title = 'Working Pros: add this group to the shared directory (Alt+D). You join groups yourself.';
+    b.addEventListener('click', () => captureCurrentGroup(true));
+    document.body.appendChild(b);
+  }
+  init().then(() => { heartbeat(); mountAddGroupButton(); setInterval(() => { heartbeat(); mountAddGroupButton(); }, 20000); });
 })();

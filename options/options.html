@@ -11,7 +11,7 @@
     <img class="brand-logo" src="../images/karfear-lab-logo.png" alt="Karfear Lab">
     <div class="brand-text">
       <h1>Working Pros Lead Helper</h1>
-      <p class="brand-sub">Options &amp; setup · V3.5 · All of New England</p>
+      <p class="brand-sub">Options &amp; setup · V3.6 · All of New England</p>
     </div>
   </header>
 
@@ -76,6 +76,36 @@
       <textarea id="joinAnswers" rows="5" spellcheck="false"></textarea>
     </label>
     <label class="row"><input type="checkbox" id="outreachApproved"> Outreach/links enabled <span class="field-note">(both approval gates removed Dec 26, 2026 — this is only a local kill-switch)</span></label>
+  </section>
+
+
+  <section>
+    <h2><span class="sec-icon" aria-hidden="true">⌘</span> Group directory &amp; cloud sync</h2>
+    <p class="help">Every operator's found groups merge into one directory ranked by lead yield.
+    Sync sends group metadata + anonymized counts only — never poster names or post text.
+    Works fully local until relay URL + token are set above. You join groups yourself;
+    the directory only opens the group page.</p>
+    <div class="btn-row">
+      <button id="syncRegistry" type="button">Sync directory with relay</button>
+      <button id="exportRegistry" type="button">Export directory JSON</button>
+      <label class="field">Import directory JSON <input id="importRegistry" type="file" accept="application/json"></label>
+    </div>
+    <p class="help" id="registryMsg" role="status"></p>
+  </section>
+
+  <section>
+    <h2><span class="sec-icon" aria-hidden="true">⌨</span> Keyboard shortcuts</h2>
+    <p class="help">Use the extension even when its UI isn't visible. Remap at
+    <b>chrome://extensions/shortcuts</b>. Hotkeys never fire while you're typing,
+    and never auto-post, auto-join, or auto-message.</p>
+    <ul class="help">
+      <li><b>Alt+L</b> — toggle lead panel</li>
+      <li><b>Alt+N</b> — next qualified lead (scroll + highlight)</li>
+      <li><b>Alt+G</b> — open group discovery directory</li>
+      <li><b>Alt+S</b> — scan current page now</li>
+      <li><b>Alt+D</b> — add current group to directory</li>
+      <li><b>Alt+C</b> — copy draft for focused lead</li>
+    </ul>
   </section>
 
   <div class="actions">

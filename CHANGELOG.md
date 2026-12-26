@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.6.0 — 2026-12-26
+Group discovery directory + hotkeys (Benji: each bot/user finds
+groups, all merge into one big directory ranked by leads; hotkeys so
+the extension works even when its UI isn't visible).
+- Group directory (popup tab): searchable/sortable, town/state,
+  member count, screened/qualified, yield score, status
+  (joined/pending/not-joined/unknown), source. Seeded with 80 watcher
+  groups + historical yield (marked seed). Live per-group yield
+  tracking from screening (counts only, no poster PII).
+- Discovery: "Find groups" opens FB group search for lookalike
+  patterns ([Town] Residents/Discussion/Neighbors/Community);
+  "+ Add group to directory" button + Alt+D capture the group you're
+  standing in (slug/name/town/state/members/status).
+- "Join this group" opens the group page in a new tab — human clicks
+  Join and answers questions (join-answer bank suggestions shown).
+  Never auto-joins/posts/messages.
+- Cloud-ready sync: export/import JSON + relay sync client
+  (POST/GET /relay/registry, per-install token, whitelist payload —
+  group metadata + anonymized counts only). Relay endpoint merges
+  server-side (counts max, no double-count). Fully local until relay
+  URL+token configured.
+- Hotkeys: Chrome commands + in-page Alt+L panel, Alt+N next lead,
+  Alt+G directory, Alt+S scan now, Alt+D add group, Alt+C copy draft.
+  Remappable at chrome://extensions/shortcuts; never fire while
+  typing; toast confirms each action.
+- v3.5-test improvements: content-script heartbeat in popup (alive/
+  source/group/badges/session counts — proves injection), resettable
+  session counters. Scorer thresholds untouched (live debug owed).
+- Tests: v3.6 suite. 78/78 pass.
 ## 3.5.0 — 2026-12-26
 Live-diagnosis fix. v3.4 fixtures passed but live in Benji's Chrome
 after reload: zero badges across eastbayri / somerville.ma.community

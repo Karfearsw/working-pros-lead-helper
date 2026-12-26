@@ -154,3 +154,10 @@
   .wp-btn-primary:hover { background: #d9820a; color: #ffffff; }
   .wp-posted { background: #1e7d32; border-color: #1e7d32; color: #ffffff; }
 }
+
+/* v3.6: directory capture, hotkey toast, lead focus */
+.wp-add-group{position:fixed;right:16px;bottom:16px;z-index:2147483000;background:#171a26;color:#fff;border:2px solid #f39c12;border-radius:999px;padding:8px 14px;font:600 12.5px -apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.wp-add-group:hover{background:#222738}
+.wp-toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%) translateY(8px);z-index:2147483001;background:#171a26;color:#fff;border:1px solid #f39c12;border-radius:10px;padding:10px 16px;font:600 13px -apple-system,"Segoe UI",Roboto,sans-serif;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center}
+.wp-toast-show{opacity:1;transform:translateX(-50%) translateY(0)}
+.wp-lead-focus{outline:3px solid #f39c12!important;outline-offset:2px;border-radius:8px}

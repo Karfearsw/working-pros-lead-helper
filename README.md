@@ -1,4 +1,4 @@
-# Working Pros Lead Helper V3.5
+# Working Pros Lead Helper V3.6
 
 MV3 Chrome extension + relay server. Spots homeowner service-request
 posts across **Facebook Groups, Craigslist, and Nextdoor** in **all of
@@ -7,6 +7,14 @@ hot/standard, drafts a claim-checked reply with a minted per-person
 link. **Human clicks Post / Join / Submit / Send — always.** Never
 auto-posts, auto-joins, auto-messages, or auto-DMs. One reply per
 thread. No-pitch groups get helpful-only drafts.
+
+## What's new in 3.6.0
+Group discovery directory (popup tab) seeded from watcher yield,
+live per-group yield tracking, lookalike group finder, add-current-
+group capture, "Join this group" (opens page; human joins), cloud-
+ready registry sync via relay (/relay/registry, counts+metadata
+only), export/import JSON, hotkeys (Alt+L/N/G/S/D/C, remappable at
+chrome://extensions/shortcuts), popup heartbeat + counter reset.
 
 ## Decisions in force (Dec 26, 2026)
 

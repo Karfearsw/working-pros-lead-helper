@@ -45,3 +45,29 @@ $('save').onclick = async () => {
   await chrome.storage.local.set({ wp3_config: cfg });
   $('msg').textContent = 'Saved.';
 };
+
+// ---- v3.6 directory sync / export / import ----
+$('syncRegistry').onclick = async () => {
+  $('registryMsg').textContent = 'Syncing…';
+  const res = await chrome.runtime.sendMessage({ type: 'WP_REGISTRY_SYNC' });
+  $('registryMsg').textContent = res && res.ok
+    ? 'Synced — ' + res.entries + ' groups in directory.'
+    : 'Sync not active (' + ((res && res.error) || 'unknown') + ') — directory keeps working locally. Set relay URL + token and Save first.';
+};
+$('exportRegistry').onclick = async () => {
+  const res = await chrome.runtime.sendMessage({ type: 'WP_REGISTRY_EXPORT' });
+  if (!res || !res.ok) { $('registryMsg').textContent = 'Export failed.'; return; }
+  const blob = new Blob([JSON.stringify(res.payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'working-pros-group-directory.json'; a.click();
+  URL.revokeObjectURL(a.href);
+  $('registryMsg').textContent = 'Exported ' + res.payload.entries.length + ' groups (counts + metadata only).';
+};
+$('importRegistry').onchange = async (ev) => {
+  const file = ev.target.files[0]; if (!file) return;
+  try {
+    const payload = JSON.parse(await file.text());
+    const res = await chrome.runtime.sendMessage({ type: 'WP_REGISTRY_IMPORT', payload });
+    $('registryMsg').textContent = res && res.ok ? 'Imported — ' + res.entries + ' groups in directory.' : 'Import failed: ' + ((res && res.error) || 'unknown');
+  } catch (e) { $('registryMsg').textContent = 'Import failed: not valid JSON.'; }
+};
