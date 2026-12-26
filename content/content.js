@@ -46,14 +46,24 @@
   function hoursOld(el) {
     const time = el.querySelector('time[datetime]');
     if (time) return Math.max(0, (Date.now() - Date.parse(time.getAttribute('datetime'))) / 3600000);
-    const a = el.querySelector('a[aria-label*="h"], a[aria-label*="m"], abbr[data-utime]');
-    const utime = a && a.getAttribute && a.getAttribute('data-utime');
+    const abbr = el.querySelector('abbr[data-utime]');
+    const utime = abbr && abbr.getAttribute && abbr.getAttribute('data-utime');
     if (utime) return Math.max(0, (Date.now() / 1000 - Number(utime)) / 3600);
-    const m = collapse(el.textContent).match(/\b(\d+)\s*(m|min|h|hr|d)\b/i);
-    if (!m) return NaN;
-    const n = Number(m[1]);
-    return /d/i.test(m[2]) ? n * 24 : /h/i.test(m[2]) ? n : n / 60;
+    // FB timestamp labels: aria-label / title on the time link
+    // ("2 hrs", "5h", "Yesterday"), parsed by scoring.parseAgeHours.
+    for (const a of el.querySelectorAll('a[aria-label], abbr[title], span[aria-label]')) {
+      const label = a.getAttribute('aria-label') || a.getAttribute('title') || '';
+      const h = scoring.parseAgeHours(label);
+      if (Number.isFinite(h)) return h;
+    }
+    // Last resort: age-shaped token in the post chrome text.
+    const m = collapse(el.textContent).match(/\b(just now|yesterday|\d+\s*(?:m|min|mins|h|hr|hrs|d|days?))\b/i);
+    return m ? scoring.parseAgeHours(m[1]) : NaN;
   }
+  // Source yield priors (0-10): CL wanted posts convert best
+  // historically, FB groups next, Nextdoor similar. Populated so fit
+  // is never capped by an unpopulated default (v3.4 tune).
+  const SOURCE_YIELD = { facebook: 6, craigslist: 7, nextdoor: 6 };
   async function fingerprint(text, trade) {
     const data = new TextEncoder().encode(trade + '|' + text.toLowerCase().slice(0, 500));
     const buf = await crypto.subtle.digest('SHA-256', data);
@@ -66,21 +76,41 @@
     seenEls.add(el);
     const text = itemText(el), permalink = itemPermalink(el), h = hoursOld(el);
     const townHit = geo.detectTown(text);
-    const state = geo.detectState(text)
-      || (source.id === 'craigslist' ? sources.clStateForHost(location.hostname) : null)
-      || (townHit && townHit.state) || null;
+    // Location precedence: in-text town > group context (the group we
+    // are standing in) > CL host state > operator home town/state.
+    // A post that never names its town still badges in a town group.
+    const groupCtx = source.id === 'facebook'
+      ? (geo.groupContext(groupVanity()) || geo.groupContext(document.title.replace(/\s*[|·-]\s*Facebook.*$/i, '')))
+      : null;
+    const clState = source.id === 'craigslist' ? sources.clStateForHost(location.hostname) : null;
+    let town = null, state = null, locationConfidence = 0, locationSource = null;
+    if (townHit) {
+      town = townHit.town; state = geo.detectState(text) || townHit.state;
+      locationConfidence = 9; locationSource = 'text';
+    } else if (groupCtx) {
+      town = groupCtx.town; state = groupCtx.state;
+      locationConfidence = groupCtx.locationConfidence; locationSource = 'group';
+    } else if (clState) {
+      state = clState; locationConfidence = 5; locationSource = 'source-host';
+    } else if (cfg.operatorTown || cfg.operatorState) {
+      town = cfg.operatorTown || null; state = cfg.operatorState || null;
+      locationConfidence = town ? 4 : 3; locationSource = 'operator';
+    }
     const scored = scoring.scoreCandidate({
       text, hoursOld: h, hasPermalink: !!permalink,
       verifiedExists: !!permalink, stillOpen: !!permalink,
-      town: townHit && townHit.town, state,
+      town, state, locationConfidence, locationSource,
+      sourceYield: SOURCE_YIELD[source.id] || 5,
       catalog: catalogIndex, // all 106 canonical services searchable
     });
     const wpId = await fingerprint(text, scored.trade || 'unknown');
     const radar = radars.classifyRadar({ text, tier: scored.tier, hasDraft: scored.tier !== 'skip' });
     // Timestamped seen-log for EVERY evaluated post (denominator fix).
     send({ type: 'WP_SEEN', record: { wpId, firstSeenAt: new Date().toISOString(), sourceCategory: source.category, gateOutcome: scored.gates[0] || scored.tier, fit: scored.fit, timing: scored.timing, total: scored.total, scoreVersion: scored.scoreVersion } });
-    if (scored.tier === 'skip' && radar !== 'pro') return;
-    const post = { el, text, permalink, wpId, scored, group: groupVanity(), hoursOld: h, town: townHit && townHit.town, state, radar };
+    // Pro-radar badge only for an actual trade ad — a website-building
+    // offer is not a home-service pro (v3.4 false-positive discipline).
+    if (scored.tier === 'skip' && !(radar === 'pro' && scored.trade)) return;
+    const post = { el, text, permalink, wpId, scored, group: groupVanity(), hoursOld: h, town, state, radar };
     injectBadge(el, post);
   }
   function drain(deadline) {
@@ -116,7 +146,7 @@
   function ensurePanel() {
     if (panelEl) return panelEl;
     panelEl = document.createElement('div'); panelEl.className = 'wp-panel';
-    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#f39c12" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#f39c12" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 11.6 L10.5 8.6 L13.8 11.6 V14.2 H11.6 V12.2 H9.4 V14.2 H7.2 Z" fill="#f39c12"/></svg>Working Pros V3.3 — draft reply</span><button class="wp-panel-close">×</button></div>'
+    panelEl.innerHTML = '<div class="wp-panel-header"><span class="wp-panel-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#f39c12" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#f39c12" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 11.6 L10.5 8.6 L13.8 11.6 V14.2 H11.6 V12.2 H9.4 V14.2 H7.2 Z" fill="#f39c12"/></svg>Working Pros V3.4 — draft reply</span><button class="wp-panel-close">×</button></div>'
       + '<div class="wp-panel-meta"></div><div class="wp-panel-snippet"></div>'
       + '<label class="wp-panel-service-label">Service for link <select class="wp-panel-service"></select></label><div class="wp-panel-mint-note"></div>'
       + '<textarea class="wp-panel-draft" rows="6"></textarea><div class="wp-panel-claims"></div>'

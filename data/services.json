@@ -1978,7 +1978,9 @@
         "honey do list",
         "small repairs around",
         "fix a few things",
-        "punch list"
+        "punch list",
+        "exterior wall repair",
+        "storm damage repair"
       ]
     },
     {
@@ -2418,7 +2420,10 @@
         "pipe leak",
         "burst pipe",
         "no water",
-        "water pressure low"
+        "water pressure low",
+        "basement pipes",
+        "pipe noise",
+        "pipes making noise"
       ]
     },
     {
@@ -2526,7 +2531,12 @@
         "roof leak",
         "new roof",
         "shingles missing",
-        "roof replacement"
+        "roof replacement",
+        "roof guy",
+        "roofing guy",
+        "roof work",
+        "shingles came off",
+        "missing shingles"
       ]
     },
     {
@@ -2574,7 +2584,9 @@
         "vinyl siding",
         "siding repair",
         "replace siding",
-        "cedar shingles siding"
+        "cedar shingles siding",
+        "siding hanging",
+        "loose siding"
       ]
     },
     {
@@ -2713,7 +2725,13 @@
         "cut down tree",
         "tree service",
         "prune trees",
-        "dead tree"
+        "dead tree",
+        "tree limbs",
+        "fallen tree",
+        "fallen limbs",
+        "branch removal",
+        "tree branch",
+        "limbs removed"
       ]
     },
     {

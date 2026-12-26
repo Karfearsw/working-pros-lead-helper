@@ -1,5 +1,37 @@
 # Changelog
 
+## 3.4.0 — 2026-12-26
+Benji approved: "Tune the scorer — badge real service posts." Live
+evidence from his Chrome (v3.2.0): Screened 203 / Qualified 0, ~90
+posts across WalthamResidents / eastbayri / somerville.ma.community /
+swampscottnest, zero badges — "looking for a roof guy", leaking water
+heater, siding repair, storm-damaged wall ASAP all skipped. Root
+causes: in-feed fit capped ~24 (location 0 without in-text town,
+demand/source defaults), FB age labels ("2 hrs") unparsed.
+- Group town/state context counts as location (geo.groupContext parses
+  group slug/name; in-text town still wins; CL host state and operator
+  home town/state are fallbacks). locationConfidence populated.
+- Demand derives from catalog match strength when routing data is not
+  supplied; source yield populated per source (FB 6 / CL 7 / ND 6).
+- Intent covers real homeowner phrasing ("help fixing", "who do you
+  recommend", "anyone know"); a described home problem next to a real
+  trade match counts as intent-adjacent. Gates unchanged in spirit:
+  salon/tutor (no canonical trade), website-offer (reject pattern),
+  and pro ads (no hiring intent → Pro Radar only) never badge as
+  homeowner leads. Pro badge now requires an actual trade.
+- Age parser handles FB labels: "2 hrs", "5h", "45m", "Yesterday",
+  "Just now" (scoring.parseAgeHours).
+- Catalog keywords added from live misses: "roof guy", "tree limbs",
+  "fallen tree", "basement pipes", "loose siding", etc.
+- Fixture results (before → after): roof guy 38 skip → 73 standard;
+  water heater 51 skip → 80 hot; siding 38 skip → 69 standard;
+  storm wall 65 standard → 81 hot; basement pipes 38 skip → 68
+  standard; tree limbs gated → 67 standard; salon/tutor/website/
+  pro-ad still skip/pro.
+- Tests: new v3.4 live-fixture suite. 59/59 pass. Guardrails
+  unchanged: no auto-post/join/message, scrubber/PII, mint exact-name
+  + 0.6 floor, one-reply, auth-wall pause.
+
 ## 3.3.0 — 2026-12-26
 Benji directive: "can we clean up the ui for the extension and ad some
 images and icon". UI cleanup pass only — behavior, guardrails, mint
